@@ -36,9 +36,9 @@ export const experience: Experience[] = [
     start: '2025-10',
     end: 'present',
     highlights: [
-      'Benchmarked Qt and LVGL embedded C/C++ display frameworks and resolved display-stack integration defects.',
-      'Recommended a framework delivering 60 FPS rendering and 30% faster builds, projecting $2.6K–$3.6K in savings.',
-      'Validated GPU-accelerated rendering on Raspberry Pi and documented trade-offs for cross-functional review.',
+      'Cut build time 30% by benchmarking Qt and LVGL embedded frameworks and recommending the better fit.',
+      'Held 60 FPS on target Raspberry Pi hardware by validating GPU-accelerated rendering and documenting trade-offs.',
+      'Resolved display-stack integration defects in embedded C/C++ by debugging the Qt and LVGL builds under test.',
     ],
     tech: ['C', 'C++', 'Qt', 'LVGL', 'Raspberry Pi'],
   },
