@@ -14,7 +14,7 @@ export const site = {
     'Sadat Tanzim is a Computer Science student at the University of Windsor and former Machine Learning Intern at Glendor, building AI-powered tools and full-stack systems.',
   role: 'Software Engineer',
   location: 'Windsor, ON, Canada',
-  headline: 'Software developer building automated workflows, scalable applications, and practical solutions from code to hardware.',
+  headline: 'Software developer building automated workflows, scalable apps, and practical tools.',
   intro:
     'Computer Science student at the University of Windsor. Previously a Machine Learning Intern at Glendor, working on privacy-preserving machine learning.',
   /** Put the file at public/resume.pdf. */
