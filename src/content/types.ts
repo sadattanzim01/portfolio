@@ -47,8 +47,8 @@ export interface Project {
     live?: string;
     devpost?: string;
   };
-  /** Shown in the "Selected work" section on the home page. */
-  featured?: boolean;
+  /** Position in the home page's "Selected work" section: 1 is the large lead card, then 2, 3. Omit to leave it off the home page. */
+  featured?: number;
 }
 
 export interface Experience {

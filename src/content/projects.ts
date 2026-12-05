@@ -37,7 +37,7 @@ export const projects: Project[] = [
       repo: 'https://github.com/sadattanzim01/pr-pilot',
       live: 'https://pr-pilot-woad.vercel.app',
     },
-    featured: true,
+    featured: 1,
   },
   {
     slug: 'lumi',
@@ -132,6 +132,7 @@ export const projects: Project[] = [
     ],
     tech: ['React', 'TypeScript', 'Python', 'Flask', 'Claude API', 'Voyage AI', 'PostgreSQL', 'Tailwind CSS', 'Docker', 'pdfplumber', 'Tesseract OCR'],
     date: '2026-12',
+    featured: 2,
     links: {
       repo: 'https://github.com/sadattanzim01/SnapRag',
       live: 'https://snap-rag.vercel.app',
@@ -167,7 +168,7 @@ export const projects: Project[] = [
     links: {
       repo: 'https://github.com/sadattanzim01/ClassifyFlow',
     },
-    featured: true,
+    featured: 3,
   },
   {
     slug: 'booknotes',
@@ -227,7 +228,6 @@ export const projects: Project[] = [
     links: {
       repo: 'https://github.com/sadattanzim01/DevLENS',
     },
-    featured: true,
   },
   {
     slug: 'myadvice',

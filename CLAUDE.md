@@ -74,7 +74,7 @@ Dates are `"YYYY-MM"` strings. Lists are sorted newest-first automatically, so o
   award: '1st place overall',    // optional
   role: 'Backend lead',          // optional
   links: { repo: 'https://github.com/...', live: 'https://...', devpost: 'https://devpost.com/...' },
-  featured: true,                // optional: show on the home page
+  featured: 2,                   // optional: home-page position (1 = large lead card, then 2, 3)
   status: 'in-progress',         // optional: "In progress" badge; leave result: [] until it ships
 },
 ```
