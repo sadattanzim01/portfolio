@@ -36,6 +36,7 @@ FRAMES = {
     'intersteller-highway': {'title': 'Intersteller Highway · Plan Trade Route'},
     'interstellar': {'title': 'Interstellar · Mission control'},
     'lumi': {'title': 'Lumi · MuJoCo simulation'},
+    'snaprag': {'title': 'SnapRAG · snap-rag.vercel.app'},
 }
 
 FONTS = f'''

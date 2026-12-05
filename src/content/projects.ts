@@ -104,31 +104,37 @@ export const projects: Project[] = [
     links: {},
   },
   {
-    // In progress: add problem/approach/result details, then drop `status` when it ships.
     slug: 'snaprag',
     title: 'SnapRAG',
     type: 'personal',
-    status: 'in-progress',
-    tagline: 'A multimodal document chat: ask questions across a mix of documents in natural language.',
+    tagline: 'Chat with your PDFs and images: every answer cites its exact source, and new documents open as PDFs.',
     image: {
       src: '/images/projects/snaprag.webp',
       small: '/images/projects/snaprag-800.webp',
-      alt: 'Illustration: PDFs, images and documents flowing into a chat that answers with citations',
+      alt: 'SnapRAG with three documents selected, a cited answer in the chat, and a generated summary PDF open in the side panel',
     },
     problem: [
       'Answers are often spread across many documents in different formats, such as PDFs, scanned pages, and images, and finding them means opening and searching each file by hand.',
+      'General chatbots answer from memory and can make things up. I wanted answers that come only from my own files, with the source of every claim shown.',
     ],
     approach: [
-      'A Flask API with separate services for extracting text, generating embeddings, and storing documents.',
-      'Extracts text from PDFs with pdfplumber and from images and scans with Tesseract OCR.',
-      'Embeds document content with sentence-transformers so questions can be matched to the most relevant passages.',
-      'Uses Claude to answer questions in natural language, grounded in the retrieved content.',
+      'A Flask API extracts text from PDFs with pdfplumber, uses Tesseract OCR for scanned pages, and reads images with Claude vision, falling back to OCR if that call fails.',
+      'Text is split into 200-word chunks with 50 words of overlap, embedded with Voyage AI, and stored in Neon Postgres.',
+      'Each question is embedded the same way; the top 8 chunks by cosine similarity, plus the last 6 messages, go to Claude, which answers only from those excerpts and cites them as [Source N].',
+      'The React + TypeScript frontend has resizable panels, per-document selection, source previews with similarity scores, and generated documents rendered as downloadable PDFs.',
+      'The frontend is deployed on Vercel and the Flask API runs as a Docker container on Render.',
     ],
-    result: [],
-    tech: ['Python', 'Flask', 'Claude API', 'sentence-transformers', 'pdfplumber', 'Tesseract OCR'],
-    date: '2026-08',
+    result: [
+      'Live and public: upload PDFs and images, ask questions, and get answers with their sources.',
+      "When the answer isn't in your files, it says so instead of guessing.",
+      'Writes new documents such as summaries, study guides and comparisons, and opens them as PDFs beside the chat.',
+      '44 backend tests run against a temporary database with fake AI clients, so they are fast and need no API keys.',
+    ],
+    tech: ['React', 'TypeScript', 'Python', 'Flask', 'Claude API', 'Voyage AI', 'PostgreSQL', 'Tailwind CSS', 'Docker', 'pdfplumber', 'Tesseract OCR'],
+    date: '2026-12',
     links: {
       repo: 'https://github.com/sadattanzim01/SnapRag',
+      live: 'https://snap-rag.vercel.app',
     },
   },
   {
