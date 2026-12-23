@@ -18,9 +18,8 @@ public/
   images/projects/  Project card + detail images (16:9)
   _redirects        Cloudflare SPA fallback: /*  /index.html  200
   _headers          Security headers + immutable caching for /assets/*
-  favicon.svg
   og/               Link-preview images (1200×630 PNG), generated
-  apple-touch-icon.png, favicon-48.png   Generated PNG icons
+  favicon-48.png, favicon-96.png, apple-touch-icon.png   Tab + home-screen icons from the portrait (scripts/generate-og.py --icons)
 build/
   seo.ts            Vite plugin: per-route HTML with meta tags, inlined CSS, robots.txt, sitemap.xml
 assets/

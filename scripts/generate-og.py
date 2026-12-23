@@ -5,8 +5,11 @@ Run: python3 scripts/generate-og.py      (needs Google Chrome; standard library 
 Writes:
   public/og/default.png          1200x630, used by every non-project page
   public/og/<slug>.png           1200x630, one per project (title, tagline, cover art)
-  public/apple-touch-icon.png    180x180
-  public/favicon-48.png          48x48 (PNG fallback for the SVG favicon)
+  public/favicon-48.png          48x48 browser-tab icon (Sadat's portrait in a circle, transparent corners)
+  public/favicon-96.png          96x96 same, for high-resolution screens
+  public/apple-touch-icon.png    180x180 iPhone home-screen icon (square; iOS rounds the corners)
+
+Icons are cropped from assets/avatar-source.webp; adjust FACE_CROP if that picture changes.
 
 Project data is read from src/content/projects.ts with a small regex parser, so re-run this
 after adding or renaming a project.
@@ -22,6 +25,10 @@ CHROME_CANDIDATES = [
     shutil.which('chromium') or '',
 ]
 CHROME = next((c for c in CHROME_CANDIDATES if c and os.path.exists(c)), None)
+
+AVATAR = os.path.join(ROOT, 'assets', 'avatar-source.webp')
+AVATAR_SIZE = (723, 688)  # source pixels (width, height)
+FACE_CROP = (248, 55, 260)  # x, y, side of a square around the face: tight enough to read at 16-32px
 
 FONTS = f'''
 @font-face {{ font-family: Inter; font-weight: 100 900;
@@ -75,14 +82,20 @@ def project_og(title: str, tagline: str, kind: str, cover: str, name: str) -> st
 ''')
 
 
-def icon(size: int) -> str:
-    return f'''<!doctype html><html><head><meta charset="utf-8"><style>{FONTS}
-* {{ margin:0 }} html, body {{ width:{size}px; height:{size}px; overflow:hidden; background:#09090b; }}
-body {{ display:grid; place-items:center; font-family:Inter; font-weight:700; font-size:{round(size*0.42)}px; color:#34d399; letter-spacing:-.02em; }}
-</style></head><body>ST</body></html>'''
+def icon(size: int, circle: bool) -> str:
+    """The face crop of the portrait, scaled to `size`; a circle on a transparent background, or a full square."""
+    x, y, side = FACE_CROP
+    scale = size / side
+    bw, bh = AVATAR_SIZE[0] * scale, AVATAR_SIZE[1] * scale
+    radius = '50%' if circle else '0'
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>
+* {{ margin:0 }} html, body {{ width:{size}px; height:{size}px; overflow:hidden; background:transparent; }}
+div {{ width:{size}px; height:{size}px; border-radius:{radius}; background:url(file://{AVATAR}) no-repeat;
+      background-size:{bw:.2f}px {bh:.2f}px; background-position:{-x * scale:.2f}px {-y * scale:.2f}px; }}
+</style></head><body><div></div></body></html>'''
 
 
-def render(markup: str, out: str, width: int, height: int):
+def render(markup: str, out: str, width: int, height: int, transparent: bool = False):
     with tempfile.NamedTemporaryFile('w', suffix='.html', delete=False) as f:
         f.write(markup)
         src = f.name
@@ -90,6 +103,7 @@ def render(markup: str, out: str, width: int, height: int):
         subprocess.run(
             [CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
              '--allow-file-access-from-files', f'--window-size={width},{height}', '--virtual-time-budget=2000',
+             *(['--default-background-color=00000000'] if transparent else []),
              f'--screenshot={out}', f'file://{src}'],
             check=True, capture_output=True, timeout=60,
         )
@@ -121,9 +135,18 @@ def main():
         cover = os.path.join(PUBLIC, p['src'].lstrip('/'))
         kind = 'Hackathon' if p['type'] == 'hackathon' else 'Personal'
         render(project_og(p['title'], p['tagline'], kind, cover, name), os.path.join(PUBLIC, f"og/{p['slug']}.png"), 1200, 630)
-    render(icon(180), os.path.join(PUBLIC, 'apple-touch-icon.png'), 180, 180)
-    render(icon(48), os.path.join(PUBLIC, 'favicon-48.png'), 48, 48)
+    write_icons()
+
+
+def write_icons():
+    render(icon(48, circle=True), os.path.join(PUBLIC, 'favicon-48.png'), 48, 48, transparent=True)
+    render(icon(96, circle=True), os.path.join(PUBLIC, 'favicon-96.png'), 96, 96, transparent=True)
+    render(icon(180, circle=False), os.path.join(PUBLIC, 'apple-touch-icon.png'), 180, 180)
 
 
 if __name__ == '__main__':
-    main()
+    import sys
+    if sys.argv[1:] == ['--icons']:  # only the favicons / home-screen icon
+        write_icons()
+    else:
+        main()
