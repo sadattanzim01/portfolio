@@ -55,14 +55,17 @@ export function Header() {
       >
         <div className="flex min-w-0 items-center gap-2.5">
           <Link to="/" className="group flex shrink-0 items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className={`grid size-8 place-items-center rounded-[0.5rem] bg-fg text-[0.8125rem] font-bold tracking-tight text-bg transition-[background-color,color,scale] duration-300 group-hover:bg-accent group-hover:text-accent-fg ${
+            {/* Decorative: the link's accessible name comes from the name text beside it. */}
+            <img
+              src={site.avatar}
+              alt=""
+              width={32}
+              height={32}
+              decoding="async"
+              className={`size-8 rounded-full bg-surface object-cover ring-1 ring-line transition-[box-shadow,scale] duration-300 group-hover:ring-2 group-hover:ring-accent ${
                 compact ? 'scale-[0.875]' : ''
               }`}
-            >
-              {site.initials}
-            </span>
+            />
             {/* Visually hidden (not removed) where space is tight, so the link always has a name. */}
             <span className="sr-only font-medium tracking-tight sm:max-md:not-sr-only lg:not-sr-only">{site.name}</span>
           </Link>

@@ -4,6 +4,8 @@ import type { Education, SkillGroup } from './types.ts';
 export const site = {
   name: 'Sadat Tanzim',
   initials: 'ST',
+  /** Header logo: a 96px square portrait (source in assets/avatar-source.webp), shown as a 32px circle. */
+  avatar: '/images/avatar.webp',
   /**
    * Public URL of the deployed site, no trailing slash. Used for canonical links, Open Graph,
    * robots.txt and sitemap.xml. Update this when the custom domain is live.
