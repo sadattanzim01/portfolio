@@ -130,7 +130,47 @@ def snaprag():
 </body></html>'''
 
 
-PLACEHOLDERS = {'snaprag': snaprag}
+def hiremotion():
+    """App shell with the five modules, LaTeX source on the left and the compiled resume PDF on the right."""
+    nav = ''.join(
+        f'<div style="padding:10px 14px;border-radius:10px;font-size:17px;{"background:rgba(52,211,153,.14);color:#34d399;font-weight:600" if i == 1 else "color:#8b9096"}">{t}</div>'
+        for i, t in enumerate(['Profile', 'Studio', 'Tracker', 'Interview', 'Settings']))
+    tex = [
+        ('#c084fc', r'\documentclass{resume}'),
+        ('#8b9096', r'% generated from your profile'),
+        ('#c084fc', r'\section{Experience}'),
+        ('#e5e7eb', r'\role{<< job.title >>}{<< job.org >>}'),
+        ('#c084fc', r'<% for b in job.bullets %>'),
+        ('#e5e7eb', r'  \item << b >>'),
+        ('#c084fc', r'<% endfor %>'),
+        ('#c084fc', r'\section{Projects}'),
+        ('#e5e7eb', r'\project{<< p.name >>}'),
+    ]
+    code = ''.join(f'<div style="color:{c};white-space:pre">{html.escape(line)}</div>' for c, line in tex)
+    lines = lambda widths: ''.join(f'<div style="height:7px;border-radius:4px;background:#d4d4d8;width:{w}px;margin-top:9px"></div>' for w in widths)
+    pdf = f"""<div style="background:#fff;border-radius:6px;padding:26px 28px;height:100%;color:#111">
+      <div style="height:14px;width:170px;border-radius:7px;background:#18181b"></div>
+      <div style="height:7px;width:230px;border-radius:4px;background:#a1a1aa;margin-top:10px"></div>
+      <div style="height:9px;width:110px;border-radius:5px;background:#047857;margin-top:22px"></div>{lines([300, 270, 290, 220])}
+      <div style="height:9px;width:90px;border-radius:5px;background:#047857;margin-top:20px"></div>{lines([280, 250, 300])}
+      <div style="height:9px;width:80px;border-radius:5px;background:#047857;margin-top:20px"></div>{lines([260, 200])}</div>"""
+    return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CANVAS_CSS}</style></head><body>
+<div class="bg"></div><div class="dots"></div>
+<div class="win" style="position:absolute;left:100px;top:95px;width:1400px;height:710px">
+  <div class="bar"><i></i><i></i><i></i><span>hiremotion · localhost:3000</span></div>
+  <div style="display:grid;grid-template-columns:190px 1fr 1fr;height:664px">
+    <div style="border-right:1px solid rgba(255,255,255,.07);padding:22px 14px;display:flex;flex-direction:column;gap:6px">
+      <div style="font-size:20px;font-weight:700;padding:0 14px 14px">HireMotion</div>{nav}</div>
+    <div style="padding:26px 28px;border-right:1px solid rgba(255,255,255,.07);font-family:Mono;font-size:18px;line-height:1.9;background:#0d0f10">
+      <div style="font-family:Inter;font-size:15px;color:#8b9096;margin-bottom:12px">resume.tex</div>{code}</div>
+    <div style="padding:26px 28px;background:#1b1e20"><div style="font-size:15px;color:#8b9096;margin-bottom:12px">Preview · compiled with Tectonic</div>
+      <div style="height:560px">{pdf}</div></div>
+  </div>
+</div>
+</body></html>'''
+
+
+PLACEHOLDERS = {'snaprag': snaprag, 'hiremotion': hiremotion}
 
 
 def render(markup, out_png):

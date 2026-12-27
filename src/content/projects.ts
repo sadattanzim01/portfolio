@@ -7,6 +7,37 @@ import type { Project } from './types.ts';
  */
 export const projects: Project[] = [
   {
+    // In progress: add a screenshot, results and a live link when it ships, then drop `status`.
+    slug: 'hiremotion',
+    title: 'HireMotion',
+    type: 'personal',
+    context: 'Open source',
+    status: 'in-progress',
+    tagline: 'Open-source, self-hosted job search platform. Build LaTeX resumes, track applications and practise interviews, all on your own machine.',
+    image: {
+      src: '/images/projects/hiremotion.webp',
+      small: '/images/projects/hiremotion-800.webp',
+      alt: 'Illustration of the HireMotion app: a sidebar with Profile, Studio, Tracker, Interview and Settings, LaTeX resume source, and the compiled PDF preview',
+    },
+    problem: [
+      'A job search is spread across separate tools: a resume editor, a spreadsheet of applications, and interview prep somewhere else, often on hosted services that keep your personal data.',
+      'HireMotion brings these into one platform you run yourself, so your career data stays on your own machine.',
+    ],
+    approach: [
+      'Built so far: a monorepo with a Python FastAPI backend (SQLModel, Alembic, PostgreSQL), a Next.js + TypeScript frontend, and Redis-backed ARQ workers, all started with Docker Compose.',
+      'A Master Profile where experience, projects, education, skills, certifications, awards and custom sections are entered once, with a CRUD API, tests and an editor UI.',
+      'A sandboxed LaTeX pipeline: Tectonic runs in a locked-down container with no shell-escape, no network and resource limits, and a worker compiles each document to PDF.',
+      'A typed TypeScript API client generated from the OpenAPI spec, with Ruff, mypy, ESLint, Prettier and Playwright end-to-end tests running in CI.',
+      'Next on the roadmap: resume templates and a live-preview Resume Studio, a Kanban job tracker, then AI-tailored resumes and an interview room with a voice-driven 3D interviewer.',
+    ],
+    result: [],
+    tech: ['TypeScript', 'Next.js', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'Docker', 'LaTeX', 'Tailwind CSS'],
+    date: '2026-12',
+    links: {
+      repo: 'https://github.com/sadattanzim01/hiremotion',
+    },
+  },
+  {
     slug: 'pr-pilot',
     title: 'PR Pilot',
     type: 'personal',
