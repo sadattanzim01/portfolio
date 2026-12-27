@@ -171,65 +171,6 @@ export const projects: Project[] = [
     featured: 3,
   },
   {
-    slug: 'booknotes',
-    title: 'BookNOTES',
-    type: 'personal',
-    tagline: 'A reading journal for logging books, notes, and ratings, with cover art built in.',
-    image: {
-      src: '/images/projects/booknotes.webp',
-      small: '/images/projects/booknotes-800.webp',
-      alt: 'BookNOTES shelf view with book covers, ratings out of 10, notes, and sort options',
-    },
-    problem: [
-      'Reading notes tend to end up scattered across apps and paper, with no easy way to look back at what you read and what you thought of it.',
-    ],
-    approach: [
-      'Built a server-rendered Node.js + Express app with EJS templates.',
-      'Modelled books in PostgreSQL (title, author, rating, notes, date read, cover) with full create, edit, and delete support through pg.',
-      'Pulled cover art from the Open Library API with Axios, plus a built-in cover search that auto-fills the cover ID, title, and author from a typed title.',
-      'Added sorting by most recent, top rated, or title A–Z, and a visual star display for ratings out of 10.',
-    ],
-    result: [
-      'A complete full-stack CRUD app with persistent storage in a relational database.',
-      'Adding a book takes a title search instead of manual data entry, thanks to the cover lookup.',
-    ],
-    tech: ['Node.js', 'Express', 'PostgreSQL', 'EJS', 'Axios', 'Open Library API'],
-    date: '2026-04',
-    links: {
-      repo: 'https://github.com/sadattanzim01/BookNOTES',
-    },
-  },
-  {
-    slug: 'devlens',
-    title: 'DevLENS',
-    type: 'personal',
-    tagline: 'A GitHub analytics dashboard that uses ML to profile your coding patterns.',
-    image: {
-      src: '/images/projects/devlens.webp',
-      small: '/images/projects/devlens-800.webp',
-      alt: 'DevLENS dashboard showing repository count, stars, primary language, a Polyglot Developer classification, a language donut chart and an activity timeline',
-    },
-    problem: [
-      'GitHub shows raw contribution counts, but not the bigger picture: which languages you actually work in, how your activity changes over time, or what kind of developer your work suggests.',
-    ],
-    approach: [
-      'Built a React frontend and a Node.js/Express backend with GitHub OAuth 2.0 login and session handling.',
-      'Developed a Python + Flask microservice that uses scikit-learn to classify a developer as a Specialist, Polyglot, or Full-Stack Developer from their language diversity.',
-      'Cached repository data in MySQL for an hour to avoid redundant GitHub API calls and rate limits.',
-      'Visualized the data with Chart.js (language doughnut, 12-month activity timeline) and added a downloadable PNG dev card via html2canvas.',
-    ],
-    result: [
-      'Classified developer activity across 100+ repositories.',
-      'MySQL caching cut redundant API calls while keeping the dashboard responsive.',
-      'Users get a shareable card that summarizes their GitHub identity.',
-    ],
-    tech: ['React', 'Vite', 'Node.js', 'Express', 'Python', 'Flask', 'scikit-learn', 'MySQL', 'Chart.js', 'GitHub OAuth'],
-    date: '2026-03',
-    links: {
-      repo: 'https://github.com/sadattanzim01/DevLENS',
-    },
-  },
-  {
     slug: 'myadvice',
     title: 'MyAdvice',
     type: 'personal',

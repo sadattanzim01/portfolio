@@ -1,7 +1,7 @@
 """Builds the project images in public/images/projects/ (used by cards, detail pages and OG images).
 
 Run: python3 scripts/generate-project-images.py        (needs Google Chrome and cwebp: `brew install webp`)
-     python3 scripts/generate-project-images.py devlens  (only some slugs)
+     python3 scripts/generate-project-images.py snaprag  (only some slugs)
 
 For every project in src/content/projects.ts:
   1. If assets/screenshots/<slug>.(png|jpg|jpeg|webp) exists, the screenshot is framed in a window
@@ -30,8 +30,6 @@ FRAMES = {
     'pr-pilot': {'title': 'pr-pilot · logs', 'caption': ('Production logs', 'PR opened → review posted in 20 seconds'),
                  'crop_width': 1540},
     'classifyflow': {'title': 'n8n · ClassifyFlow', 'caption': ('n8n workflow', '51 requests triaged by Claude, end to end')},
-    'booknotes': {'title': 'localhost:3000 · BookNOTES'},
-    'devlens': {'title': 'DevLENS · dashboard'},
     'myadvice': {'title': None},
     'intersteller-highway': {'title': 'Intersteller Highway · Plan Trade Route'},
     'interstellar': {'title': 'Interstellar · Mission control'},
