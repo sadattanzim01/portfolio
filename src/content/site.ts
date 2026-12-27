@@ -23,9 +23,9 @@ export const site = {
   resume: '/resume.pdf',
 
   about: [
-    "I'm a Computer Science (Honours) student at the University of Windsor with a minor in Mathematics. I like building software that takes a tedious, manual process and makes it automatic, whether that's an AI agent that reviews pull requests or an LLM pipeline that triages maintenance requests.",
-    "From September to December 2026 I was a Machine Learning Intern at Glendor, working on privacy-preserving machine learning: testing model inversion attacks and the synthetic patient data they run on. I'm also on the Embedded Software & Controls team at Formula Electric Windsor, and I previously coordinated projects for the University of Windsor AI Club.",
-    'I care about clear code, honest documentation, and shipping things people actually use.',
+    "I’m a Computer Science (Honours) student at the University of Windsor with a minor in Math. I enjoy creating software which takes something tedious and makes it automatic (like an AI agent for reviewing PRs or an LLM pipeline to triage maintenance calls etc.).",
+    "I am currently an Incoming Software Developer Intern at NatureFresh Farms. Here I will be developing and maintaining internal tools and systems for a top North American Greenhouse grower. I was a Machine Learning intern from Sept-Dec 2026 at Glendor where I worked on privacy preserving ML by testing out model inversion attacks and what kind of synthetic patient data they ran on. I am also part of the Embedded Software & Controls team at Formula Electric Windsor.",
+    'I like clean code and good docs and getting stuff out there that people can use.',
   ],
 } as const;
 
