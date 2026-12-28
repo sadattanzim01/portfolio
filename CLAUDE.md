@@ -133,7 +133,7 @@ Primitives live in `src/components/ui.tsx` (`Badge`, `TextLink`, `SectionHeading
 - **Images:** `ProjectImage` shows a shimmer until the image decodes, then fades it in. Project images are Sadat's own screenshots, framed by `scripts/generate-project-images.py`. Don't replace them with anything that isn't from the actual project.
 - **Spacing:** sections use `py-24 sm:py-32`. Related items within a group use 8–16px; separate groups use 32px or more.
 - **One hue per palette:** every gray in a palette shares a single hue (Paper 80°, Night and Ice 230°, Forest 170°). Derive new grays from that hue rather than picking a stock gray.
-- **Shadows are tinted:** card shadows use the palette's `--shadow-tint` (warm brown on Paper, deep green on Night/Forest), never neutral black/gray. Primary buttons cast an accent-colored shadow.
+- **Shadows are tinted:** card shadows use the palette's `--shadow-tint` (warm brown on Paper, cool slate on Ice, deep blue-black on Night, deep green on Forest), never neutral black/gray. Primary buttons cast an accent-colored shadow.
 - **Gradients are eased:** glows use a multi-stop "scrim" falloff (see `.bg-glow` and `.spotlight`), not a two-stop linear fade, so there's no visible edge or banding.
 - **Metrics stand out:** wrap bullet text in `<Highlight text={...} />` so numbers ("30%", "60 FPS", "3.3 seconds") render bold in the foreground color.
 - **Small text is never thin:** anything at `text-xs` (12px) is at least `font-medium`. Nothing smaller than 12px.
