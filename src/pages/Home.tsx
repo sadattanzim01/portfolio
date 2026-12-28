@@ -27,9 +27,20 @@ export default function Home() {
     <>
       {/* Hero */}
       <section ref={introRef} id="about" tabIndex={-1} className="relative overflow-hidden outline-none">
+        <div className="hero-photo pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] dark:lg:block" aria-hidden="true">
+          <img
+            src={site.heroImage.src}
+            srcSet={`${site.heroImage.small} 600w, ${site.heroImage.src} ${site.heroImage.width}w`}
+            sizes="58vw"
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            className="size-full object-cover object-[60%_40%]"
+          />
+        </div>
         <div className="bg-glow pointer-events-none absolute -top-56 left-1/2 h-[640px] w-[1100px] -translate-x-1/2" aria-hidden="true" />
-        <Container className="relative grid gap-14 pb-24 pt-16 sm:pb-32 sm:pt-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <motion.div initial="hidden" animate="show" variants={stagger(0.05)}>
+        <Container className="relative flex flex-col justify-center pb-24 pt-16 sm:pb-32 sm:pt-24 dark:lg:min-h-[min(820px,calc(100svh-4rem))] lg:pb-24">
+          <motion.div initial="hidden" animate="show" variants={stagger(0.05)} className="lg:max-w-[58%]">
             <motion.p variants={fadeUp} className="label">
               {site.role} · {site.location}
             </motion.p>
@@ -51,14 +62,13 @@ export default function Home() {
                 {emails[0]!.address}
               </a>
             </motion.div>
-          </motion.div>
 
           {current.length > 0 && (
             <motion.aside
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15, ease }}
-              className="card bg-elevated/85 p-6 backdrop-blur"
+              className="card mt-12 max-w-md bg-elevated/85 p-6 backdrop-blur"
               aria-labelledby="currently-heading"
             >
               <h2 id="currently-heading" className="label">
@@ -77,6 +87,7 @@ export default function Home() {
               </ul>
             </motion.aside>
           )}
+          </motion.div>
         </Container>
       </section>
 

@@ -6,6 +6,8 @@ export const site = {
   initials: 'ST',
   /** Header logo: a 96px square portrait made by scripts/generate-og.py --icons from assets/avatar-source.jpg, shown as a 32px circle. */
   avatar: '/images/avatar.webp',
+  /** Home hero background: a crop of assets/hero-source.jpg (952w and 600w WebP, made with cwebp). Decorative, so no alt. */
+  heroImage: { src: '/images/hero.webp', small: '/images/hero-600.webp', width: 952 },
   /**
    * Public URL of the deployed site, no trailing slash. Used for canonical links, Open Graph,
    * robots.txt and sitemap.xml. Update this when the custom domain is live.

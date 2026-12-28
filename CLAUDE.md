@@ -111,6 +111,7 @@ Roles with `end: 'present'` also appear in the "Currently" card on the home page
 
 ### Other edits
 
+- **Hero photo:** `site.heroImage` (`public/images/hero.webp` + `hero-600.webp`, cropped from `assets/hero-source.jpg` with `cwebp -crop 200 0 952 863`). Dark mode and ≥1024px only: its black studio background turns into a block on the light theme, and it's too faint behind text on phones. Its fade is `.hero-photo` in `src/index.css`.
 - **Resume:** replace `public/resume.pdf` (keep the filename, or update `site.resume`).
 - **Headline / bio / skills:** `src/content/site.ts`. Current roles in the hero come from experience entries with `end: 'present'`.
 - **Accent color:** `--accent` (and `--accent-soft`) in both palette blocks in `src/index.css`. Use a darker shade in the light palette so it keeps contrast.
