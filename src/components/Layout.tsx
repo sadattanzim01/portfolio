@@ -44,7 +44,7 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <div className="flex min-h-dvh flex-col">
+      <div className="flex min-h-svh flex-col">
         <Header />
         {/* initial={false}: no page-level fade on first load, so content paints immediately. */}
         <AnimatePresence

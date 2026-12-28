@@ -111,7 +111,7 @@ export function ProjectCard({
         {/* Group 1: what it is */}
         <div className="flex items-start justify-between gap-4">
           <ProjectBadges project={project} />
-          <time dateTime={project.date} className="ml-auto shrink-0 text-xs text-muted tabular-nums">
+          <time dateTime={project.date} className="ml-auto shrink-0 text-xs font-medium text-muted tabular-nums">
             {formatMonth(project.date)}
           </time>
         </div>

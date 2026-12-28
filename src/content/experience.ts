@@ -9,7 +9,7 @@ export const experience: Experience[] = [
     start: '2026-09',
     end: '2026-12',
     highlights: [
-      "Raised image recovery in a model inversion attack from 0 to 5 of 200 by fixing a collapsed decoder's loss function.",
+      "Raised image recovery in a model inversion attack from 0 to 5 of 200 by fixing a collapsed decoder’s loss function.",
       'Lifted fully white text pixels in a synthetic patient dataset from 14.7% to 100% by regenerating 2,000 images.',
       'Fixed 12 issues across 3 attack scripts by merging copy-pasted code into shared modules, with output verified identical.',
     ],

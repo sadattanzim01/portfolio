@@ -85,7 +85,7 @@ export default function Home() {
             <Reveal>
               <SectionHeading
                 id="work-heading"
-                title="AI tools and full-stack apps I've shipped"
+                title="AI tools and full-stack apps I’ve shipped"
                 description={`${projects.length} projects, from an AI code reviewer to an interplanetary route planner.`}
                 action={<TextLink to="/projects">All projects</TextLink>}
               />
@@ -135,16 +135,16 @@ export default function Home() {
       {/* Contact CTA */}
       <section ref={contactRef} className="pb-24 sm:pb-32" aria-labelledby="cta-heading">
         <Container>
-          <Reveal className="theme-invert rounded-[1.75rem] bg-bg px-6 py-14 text-fg sm:px-14 sm:py-20">
+          <Reveal className="theme-invert rounded-card bg-bg px-6 py-14 text-fg sm:px-14 sm:py-20">
             <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
               <div className="max-w-xl">
                 <h2 id="cta-heading" className="text-heading">
-                  Open to software and machine learning internships.
+                  Hiring for software or machine learning roles? Let’s talk.
                 </h2>
-                <p className="mt-4 text-muted">Email is the fastest way to reach me.</p>
+                <p className="mt-4 text-muted">Send a message today. Email is the fastest way to reach me.</p>
               </div>
               <Link to="/contact" data-magnetic className="btn btn-primary btn-lg group shrink-0">
-                Get in touch
+                Contact me today
                 <ArrowRightIcon size={ICON.md} className="transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
             </div>

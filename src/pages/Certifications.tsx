@@ -18,7 +18,7 @@ export default function Certifications() {
 
       {certifications.length === 0 ? (
         <EmptyState icon={<AwardIcon size={ICON.lg} />} title="Certifications coming soon">
-          I'm working on a few right now. Check back soon, or see my{' '}
+          I’m working on a few right now. Check back soon, or see my{' '}
           <Link to="/projects" className="text-accent underline underline-offset-4 hover:decoration-2">
             projects
           </Link>{' '}
@@ -38,7 +38,7 @@ export default function Certifications() {
               </div>
               <h2 className="mt-5 text-lg font-semibold tracking-tight">{c.name}</h2>
               <p className="mt-1 text-sm text-muted">{c.issuer}</p>
-              {c.credentialId && <p className="mt-3 text-xs text-muted tabular-nums">ID {c.credentialId}</p>}
+              {c.credentialId && <p className="mt-3 text-xs font-medium text-muted tabular-nums">ID {c.credentialId}</p>}
               {c.credentialUrl && (
                 <TextLink href={c.credentialUrl} className="mt-auto self-start pt-5">
                   Verify credential

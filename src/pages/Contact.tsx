@@ -35,7 +35,7 @@ function CopyButton({ value }: { value: string }) {
         copied ? 'border-transparent bg-accent-soft text-accent' : 'border-line text-muted hover:border-subtle hover:text-fg'
       }`}
     >
-      <AnimatePresence mode="popLayout" initial={false}>
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={copied ? 'check' : 'copy'}
           initial={{ y: 12, opacity: 0 }}
@@ -63,8 +63,8 @@ export default function Contact() {
 
   return (
     <Container className="pb-24">
-      <PageHeader title="Get in touch about internships or projects">
-        I'm open to software and machine learning internships, and to collaborating on AI tooling. Email is the fastest way
+      <PageHeader title="Hiring for software or ML roles? Email me today.">
+        I’m open to software and machine learning internships, and to collaborating on AI tooling. Email is the fastest way
         to reach me.
       </PageHeader>
 

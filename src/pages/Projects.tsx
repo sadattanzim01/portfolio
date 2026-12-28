@@ -59,35 +59,38 @@ export default function Projects() {
                   />
                 )}
                 <span className="relative">
-                  {f.label} <span className="ml-0.5 text-xs tabular-nums">{count(f.value)}</span>
+                  {f.label} <span className="ml-0.5 text-xs font-semibold tabular-nums">{count(f.value)}</span>
                 </span>
               </button>
             );
           })}
         </div>
 
+        {/* The whole result set fades out, then the new set fades in, as one group: individual cards
+            never cross-fade over each other. */}
         <div id="project-grid" aria-live="polite" className="mt-10">
-          {visible.length === 0 ? (
-            <EmptyState icon={<AwardIcon size={ICON.lg} />} title={`No ${PROJECT_TYPE_LABEL[filter as ProjectType].toLowerCase()} projects yet`}>
-              New builds are on the way. In the meantime, have a look at the other projects.
-            </EmptyState>
-          ) : (
-            <motion.ul layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              <AnimatePresence mode="popLayout" initial={false}>
-                {visible.map((p, i) => (
-                  <motion.li
-                    key={p.slug}
-                    layout
-                    initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                    animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.45, delay: i * 0.04, ease } }}
-                    exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
-                  >
-                    <ProjectCard project={p} headingLevel={2} priority={i === 0 ? 'high' : false} />
-                  </motion.li>
-                ))}
-              </AnimatePresence>
-            </motion.ul>
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={filter}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.28, ease } }}
+              exit={{ opacity: 0, transition: { duration: 0.12, ease: 'easeIn' } }}
+            >
+              {visible.length === 0 ? (
+                <EmptyState icon={<AwardIcon size={ICON.lg} />} title={`No ${PROJECT_TYPE_LABEL[filter as ProjectType].toLowerCase()} projects yet`}>
+                  New builds are on the way. In the meantime, have a look at the other projects.
+                </EmptyState>
+              ) : (
+                <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                  {visible.map((p, i) => (
+                    <li key={p.slug}>
+                      <ProjectCard project={p} headingLevel={2} priority={i === 0 ? 'high' : false} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </LayoutGroup>
     </Container>

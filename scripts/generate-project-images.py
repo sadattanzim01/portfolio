@@ -65,6 +65,9 @@ html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: #08090a
 .bar i {{ width: 12px; height: 12px; border-radius: 50%; background: #3a3f42; }}
 .bar span {{ margin-left: 12px; font-family: Mono; font-size: 16px; color: #8b9096; }}
 .win img {{ display: block; }}
+/* Code and URLs: Menlo, whose zero is slashed, so 0 and O can't be confused at any size.
+   (The bundled JetBrains Mono file only has a dotted zero, which vanishes when small.) */
+.bar span, .code {{ font-family: Menlo, ui-monospace, monospace !important; font-variant-numeric: slashed-zero; }}
 '''
 
 
@@ -161,7 +164,7 @@ def hiremotion():
   <div style="display:grid;grid-template-columns:190px 1fr 1fr;height:664px">
     <div style="border-right:1px solid rgba(255,255,255,.07);padding:22px 14px;display:flex;flex-direction:column;gap:6px">
       <div style="font-size:20px;font-weight:700;padding:0 14px 14px">HireMotion</div>{nav}</div>
-    <div style="padding:26px 28px;border-right:1px solid rgba(255,255,255,.07);font-family:Mono;font-size:18px;line-height:1.9;background:#0d0f10">
+    <div class="code" style="padding:26px 28px;border-right:1px solid rgba(255,255,255,.07);font-family:Mono;font-size:18px;line-height:1.9;background:#0d0f10">
       <div style="font-family:Inter;font-size:15px;color:#8b9096;margin-bottom:12px">resume.tex</div>{code}</div>
     <div style="padding:26px 28px;background:#1b1e20"><div style="font-size:15px;color:#8b9096;margin-bottom:12px">Preview · compiled with Tectonic</div>
       <div style="height:560px">{pdf}</div></div>

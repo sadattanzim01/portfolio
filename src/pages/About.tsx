@@ -16,7 +16,7 @@ export default function About() {
 
   return (
     <Container className="pb-24">
-      <PageHeader title="I'm Sadat. I turn slow, manual work into software.">
+      <PageHeader title="I’m Sadat. I turn slow, manual work into software.">
         Computer Science (Honours) student at the University of Windsor, based in {site.location}.
       </PageHeader>
 

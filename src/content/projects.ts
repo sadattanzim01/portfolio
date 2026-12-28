@@ -88,8 +88,8 @@ export const projects: Project[] = [
       'Split the system into two processes over a JSON WebSocket protocol: a body that owns the MuJoCo simulation and all safety limits, and a brain that owns perception, conversation, memory and goals.',
       'Engagement uses a local face detector feeding a hysteresis state machine, so looking at the lamp works as the wake word and the mic only opens while engaged.',
       'Speech runs locally with Whisper for speech-to-text and Piper for text-to-speech; Claude drives the conversation through a structured tool that picks words, gestures, mood and light.',
-      'Spoken goals ("shine your light on the book") run plan → act → re-observe → correct, and only succeed when a fresh camera frame confirms the lamp is really aimed at the object.',
-      'The body enforces soft joint limits, self-collision checks, velocity and acceleration profiles, and torque within the robot description\'s limits.',
+      'Spoken goals (“shine your light on the book”) run plan → act → re-observe → correct, and only succeed when a fresh camera frame confirms the lamp is really aimed at the object.',
+      'The body enforces soft joint limits, self-collision checks, velocity and acceleration profiles, and torque within the robot description’s limits.',
     ],
     result: [
       'Responds out loud a median 3.3 seconds after you stop speaking, with speech recognition and voice running fully on the laptop.',
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     ],
     result: [
       'Live and public: upload PDFs and images, ask questions, and get answers with their sources.',
-      "When the answer isn't in your files, it says so instead of guessing.",
+      "When the answer isn’t in your files, it says so instead of guessing.",
       'Writes new documents such as summaries, study guides and comparisons, and opens them as PDFs beside the chat.',
       '44 backend tests run against a temporary database with fake AI clients, so they are fast and need no API keys.',
     ],

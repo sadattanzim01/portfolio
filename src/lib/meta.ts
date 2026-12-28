@@ -37,7 +37,7 @@ const STATIC: Record<string, { page: string | null; description: string }> = {
   },
   '/experience': {
     page: 'Experience',
-    description: `${site.name}'s experience: machine learning at Glendor, embedded software at Formula Electric Windsor, web development, and AI Club leadership.`,
+    description: `${site.name}’s experience: machine learning at Glendor, embedded software at Formula Electric Windsor, web development, and AI Club leadership.`,
   },
   '/projects': {
     page: 'Projects',
@@ -128,11 +128,14 @@ export function renderHead(meta: PageMeta): string {
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:type" content="image/png" />`,
     `<meta property="og:image:alt" content="${escape(meta.title)}" />`,
+    `<meta name="author" content="${escape(site.name)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escape(meta.title)}" />`,
     `<meta name="twitter:description" content="${escape(meta.description)}" />`,
     `<meta name="twitter:image" content="${image}" />`,
+    `<meta name="twitter:image:alt" content="${escape(meta.title)}" />`,
   ];
   if (meta.preloadImage) {
     const { href, srcSet, sizes } = meta.preloadImage;

@@ -5,7 +5,7 @@ import { Container } from '../components/Container';
 import { ExternalLink } from '../components/ExternalLink';
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, AwardIcon, CheckIcon, GitHubIcon } from '../components/icons';
 import { InProgressBadge, ProjectBadges } from '../components/ProjectCard';
-import { ICON, ProjectImage, TextLink } from '../components/ui';
+import { Highlight, ICON, ProjectImage, TextLink } from '../components/ui';
 import { Reveal } from '../components/Reveal';
 import { TagList } from '../components/Tag';
 import { getProject, projects } from '../lib/content';
@@ -58,9 +58,9 @@ export default function ProjectDetail() {
 
   const links = [
     project.links.live && { href: project.links.live, label: 'Live demo', icon: <ArrowUpRightIcon size={ICON.md} />, trailing: true },
-    project.links.repo && { href: project.links.repo, label: 'View code on GitHub', icon: <GitHubIcon size={ICON.md} />, trailing: false },
+    project.links.repo && { href: project.links.repo, label: 'View on GitHub', short: 'GitHub', icon: <GitHubIcon size={ICON.md} />, trailing: false },
     project.links.devpost && { href: project.links.devpost, label: 'Devpost', icon: <ArrowUpRightIcon size={ICON.md} />, trailing: true },
-  ].filter((l): l is { href: string; label: string; icon: JSX.Element; trailing: boolean } => Boolean(l));
+  ].filter((l): l is { href: string; label: string; short?: string; icon: JSX.Element; trailing: boolean } => Boolean(l));
 
   return (
     <Container className="pb-24">
@@ -101,7 +101,15 @@ export default function ProjectDetail() {
                 className={`btn btn-lg ${i === 0 ? 'btn-primary' : 'btn-secondary'}`}
               >
                 {!l.trailing && l.icon}
-                {l.label}
+                {l.short ? (
+                  <>
+                    {/* Shorter label on the narrowest phones so the buttons stay on one line. */}
+                    <span className="min-[360px]:hidden">{l.short}</span>
+                    <span className="max-[359px]:hidden">{l.label}</span>
+                  </>
+                ) : (
+                  l.label
+                )}
                 {l.trailing && l.icon}
               </ExternalLink>
             ))}
@@ -166,7 +174,7 @@ export default function ProjectDetail() {
                     <CheckIcon size={12} />
                   </span>
                   <span className="text-pretty" data-cursor="text">
-                    {r}
+                    <Highlight text={r} />
                   </span>
                 </li>
               ))}
@@ -222,7 +230,7 @@ export default function ProjectDetail() {
               height={900}
               loading="lazy"
               decoding="async"
-              className="hidden aspect-[16/9] w-44 shrink-0 rounded-[0.5rem] sm:block"
+              className="hidden aspect-[16/9] w-44 shrink-0 rounded-inner sm:block"
             />
             <div className="min-w-0 flex-1 py-2 pl-3 sm:pl-0">
               <p className="label">Next project</p>

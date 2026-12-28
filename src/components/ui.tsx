@@ -10,6 +10,27 @@ import { ArrowRightIcon, ArrowUpRightIcon } from './icons';
 /** Icon sizes: 14 inline with small text, 16 in buttons and body text, 18 for standalone controls. */
 export const ICON = { sm: 14, md: 16, lg: 18 } as const;
 
+/**
+ * Metrics in a sentence ("30%", "60 FPS", "0 to 5 of 200", "3.3 seconds") are what a skimming reader
+ * looks for, so they're set in the foreground color at a heavier weight than the muted text around them.
+ */
+const METRIC = /(\$?\d[\d,]*(?:\.\d+)?(?:\+|%|°)?(?:\s?(?:ms|FPS|seconds?|s)\b)?)/g;
+export function Highlight({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(METRIC).map((part, i) =>
+        i % 2 === 1 ? (
+          <strong key={i} className="font-semibold text-fg tabular-nums">
+            {part}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
+
 /** Small status marker. Use only for information a reader needs (state, event, context), never decoration. */
 export function Badge({ children, tone = 'neutral', className = '' }: { children: ReactNode; tone?: 'neutral' | 'accent'; className?: string }) {
   const tones = {

@@ -2,7 +2,7 @@ import { Container } from '../components/Container';
 import { ExternalLink } from '../components/ExternalLink';
 import { ArrowUpRightIcon } from '../components/icons';
 import { PageHeader } from '../components/PageHeader';
-import { ICON } from '../components/ui';
+import { Highlight, ICON } from '../components/ui';
 import { Reveal } from '../components/Reveal';
 import { TagList } from '../components/Tag';
 import { experience } from '../lib/content';
@@ -38,32 +38,32 @@ function ExperienceItem({ e }: { e: ExperienceEntry }) {
         }`}
         aria-hidden="true"
       />
-      <Reveal className="grid gap-4 lg:grid-cols-[220px_1fr] lg:gap-10">
-        <div className="text-sm leading-6 lg:pt-1">
-          <p className="font-medium tabular-nums">{formatRange(e.start, e.end)}</p>
-          <p className="text-muted">{e.location}</p>
-        </div>
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{e.role}</h2>
-          <p className="mt-1 font-medium text-accent">
-            {e.url ? (
-              <ExternalLink href={e.url} className="link-underline inline-flex items-center gap-1">
-                {e.company} <ArrowUpRightIcon size={ICON.sm} />
-              </ExternalLink>
-            ) : (
-              e.company
-            )}
-          </p>
-          <ul className="mt-5 space-y-2.5 text-muted">
-            {e.highlights.map((h) => (
-              <li key={h} className="flex gap-3 leading-relaxed">
-                <span className="mt-[0.8em] h-px w-3 shrink-0 bg-subtle" aria-hidden="true" />
-                <span className="text-pretty" data-cursor="text">{h}</span>
-              </li>
-            ))}
-          </ul>
-          {e.tech && <TagList items={e.tech} className="mt-5" />}
-        </div>
+      {/* One text edge per entry: role, company, dates, bullets and tags all start at the same x. */}
+      <Reveal className="max-w-3xl">
+        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{e.role}</h2>
+        <p className="mt-1 font-medium text-accent">
+          {e.url ? (
+            <ExternalLink href={e.url} className="link-underline inline-flex items-center gap-1">
+              {e.company} <ArrowUpRightIcon size={ICON.sm} />
+            </ExternalLink>
+          ) : (
+            e.company
+          )}
+        </p>
+        <p className="mt-1 text-sm text-muted">
+          <span className="font-medium text-fg tabular-nums">{formatRange(e.start, e.end)}</span> · {e.location}
+        </p>
+        <ul className="mt-5 space-y-2.5 text-muted">
+          {e.highlights.map((h) => (
+            <li key={h} className="flex gap-3 leading-relaxed">
+              <span className="mt-[0.8em] h-px w-3 shrink-0 bg-subtle" aria-hidden="true" />
+              <span className="text-pretty" data-cursor="text">
+                <Highlight text={h} />
+              </span>
+            </li>
+          ))}
+        </ul>
+        {e.tech && <TagList items={e.tech} className="mt-5" />}
       </Reveal>
     </li>
   );

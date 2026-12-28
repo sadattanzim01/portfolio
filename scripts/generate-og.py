@@ -28,6 +28,7 @@ CHROME_CANDIDATES = [
 CHROME = next((c for c in CHROME_CANDIDATES if c and os.path.exists(c)), None)
 
 AVATAR = os.path.join(ROOT, 'assets', 'avatar-source.jpg')
+AVATAR_IMG = os.path.join(ROOT, 'public', 'images', 'avatar.webp')  # header logo, reused as the badge on preview images
 AVATAR_SIZE = (1500, 2000)  # source pixels (width, height)
 # x, y, side of square crops in source pixels. Change these if the photo changes.
 HEADER_CROP = (482, 972, 360)  # header logo: the face fills the circle
@@ -47,11 +48,13 @@ body { background: #09090b; color: #fafafa; font-family: Inter, sans-serif; posi
 .dots { position: absolute; inset: 0; background-image: radial-gradient(#27272a 1.3px, transparent 1.3px); background-size: 24px 24px; opacity: .8;
         mask-image: radial-gradient(ellipse at 30% 30%, black 20%, transparent 75%); }
 .glow { position: absolute; width: 900px; height: 600px; left: -200px; top: -320px; border-radius: 50%;
-        background: radial-gradient(closest-side, rgba(52,211,153,.28), transparent); }
+        /* eased (scrim-curve) falloff, matching the site's glow */
+        background: radial-gradient(closest-side, rgba(52,211,153,.28) 0%, rgba(52,211,153,.207) 19%, rgba(52,211,153,.151) 34%,
+          rgba(52,211,153,.107) 47%, rgba(52,211,153,.078) 56.5%, rgba(52,211,153,.054) 65%, rgba(52,211,153,.035) 73%,
+          rgba(52,211,153,.021) 80.2%, rgba(52,211,153,.012) 86.1%, rgba(52,211,153,.006) 91%, rgba(52,211,153,.002) 95.2%, transparent 100%); }
 .eyebrow { font-size: 26px; font-weight: 500; color: #34d399; }
 .foot { position: absolute; left: 80px; bottom: 64px; display: flex; align-items: center; gap: 18px; font-size: 24px; color: #a1a1aa; }
-.mark { width: 52px; height: 52px; border-radius: 12px; background: #fafafa; color: #09090b; display: grid; place-items: center;
-        font-weight: 700; font-size: 21px; letter-spacing: -.02em; }
+.mark { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #24282a; }
 '''
 
 
@@ -67,7 +70,7 @@ def default_og(name: str, role: str, headline: str) -> str:
   <h1 style="font-size:112px;font-weight:600;letter-spacing:-.04em;line-height:1;margin-top:28px">{html.escape(name)}</h1>
   <p style="font-size:34px;line-height:1.4;color:#a1a1aa;margin-top:32px;max-width:900px">{html.escape(headline)}</p>
 </div>
-<div class="foot"><div class="mark">ST</div>Projects · Experience · Contact</div>
+<div class="foot"><img class="mark" src="file://{AVATAR_IMG}" alt="">Projects · Experience · Contact</div>
 ''')
 
 
@@ -81,7 +84,7 @@ def project_og(title: str, tagline: str, kind: str, cover: str, name: str) -> st
 </div>
 <img src="file://{cover}" style="position:absolute;left:650px;top:120px;width:640px;border-radius:20px;border:1.5px solid #27272a;
      box-shadow:0 30px 80px rgba(0,0,0,.6)">
-<div class="foot"><div class="mark">ST</div>{html.escape(name)}</div>
+<div class="foot"><img class="mark" src="file://{AVATAR_IMG}" alt="">{html.escape(name)}</div>
 ''')
 
 

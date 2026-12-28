@@ -21,6 +21,7 @@
   --radius-card: 1.25rem; /* 20px: cards, panels, images */
   --radius-control: 0.75rem; /* 12px: things inside a card with 8px padding */
   --radius-chip: 0.375rem; /* 6px: tags */
+  --radius-inner: 0.5rem; /* 8px: an image inside a card with 12px padding (20 - 12) */
 
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -38,39 +39,41 @@
 :root,
 .dark .theme-invert {
   --bg: #f7f4ee;
-  --surface: #efebe3;
+  --surface: #f0ebe3;
   --elevated: #fffdf8;
-  --fg: #1c1917;
-  --muted: #45403b;
-  --subtle: #5f5852;
+  --fg: #1b1917;
+  --muted: #44403b;
+  --subtle: #5d5951;
   --line: #e3ddd2;
   --accent: #03684b;
   --accent-fg: #ffffff;
   --accent-soft: rgb(3 104 75 / 0.1);
-  --dot: #d6cfc2;
+  --dot: #d7cfc2;
   --glow-a: rgb(245 158 11 / 0.16);
   --glow-b: rgb(16 185 129 / 0.14);
-  --card-shadow: 0 1px 2px rgb(41 37 36 / 0.05), 0 8px 24px -12px rgb(41 37 36 / 0.12);
-  --card-shadow-hover: 0 2px 4px rgb(41 37 36 / 0.06), 0 22px 44px -18px rgb(41 37 36 / 0.28);
+  --shadow-tint: 56 43 25; /* shadows take the paper's warm hue, never neutral gray */
+  --card-shadow: 0 1px 2px rgb(var(--shadow-tint) / 0.07), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.18);
+  --card-shadow-hover: 0 2px 4px rgb(var(--shadow-tint) / 0.08), 0 22px 44px -18px rgb(var(--shadow-tint) / 0.36);
   color-scheme: light;
 }
 
 /* Night: the page in dark mode. */
 .dark {
-  --bg: #08090a;
-  --surface: #0f1112;
-  --elevated: #151819;
-  --fg: #f4f4f5;
-  --muted: #babac2;
-  --subtle: #9599a0;
-  --line: #24282a;
+  --bg: #070909;
+  --surface: #0f1110;
+  --elevated: #151817;
+  --fg: #f2f5f4;
+  --muted: #b6bdba;
+  --subtle: #949a98;
+  --line: #242827;
   --accent: #34d399;
   --accent-fg: #022c22;
   --accent-soft: rgb(52 211 153 / 0.12);
-  --dot: #25292b;
+  --dot: #252928;
   --glow-a: rgb(52 211 153 / 0.2);
-  --glow-b: rgb(45 212 191 / 0.1);
-  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --glow-b: rgb(52 211 153 / 0.08);
+  --shadow-tint: 0 3 1;
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.9);
   --card-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(52 211 153 / 0.22),
     0 24px 60px -24px rgb(52 211 153 / 0.35);
   color-scheme: dark;
@@ -78,20 +81,21 @@
 
 /* Forest: .theme-invert bands in light mode. */
 :root:not(.dark) .theme-invert {
-  --bg: #0e1f1a;
+  --bg: #0f1f19;
   --surface: #132821;
   --elevated: #173028;
-  --fg: #ecfdf5;
-  --muted: #bfd8cd;
-  --subtle: #9bbcae;
-  --line: #24443a;
+  --fg: #ebfdf6;
+  --muted: #bed8ce;
+  --subtle: #9abcaf;
+  --line: #254439;
   --accent: #6ee7b7;
   --accent-fg: #052e22;
   --accent-soft: rgb(110 231 183 / 0.12);
   --dot: #1f3d33;
   --glow-a: rgb(110 231 183 / 0.14);
-  --glow-b: rgb(245 158 11 / 0.08);
-  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  --glow-b: rgb(110 231 183 / 0.06);
+  --shadow-tint: 0 6 2;
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.8);
   --card-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px rgb(110 231 183 / 0.25),
     0 24px 60px -24px rgb(110 231 183 / 0.3);
   color-scheme: dark;
@@ -127,6 +131,17 @@
   li,
   dd {
     text-wrap: pretty;
+    /* Opening quote marks hang outside the text edge, so the letters stay aligned (Safari; others ignore it). */
+    hanging-punctuation: first allow-end last;
+  }
+
+  /* Code: slashed zeros so 0 and O can't be confused. */
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+    font-variant-numeric: slashed-zero;
   }
 
   ::selection {
@@ -142,10 +157,11 @@
 
 @layer components {
   /* Two-tone atmosphere behind heroes; colors come from the palette (--glow-a / --glow-b). */
+  /* Eased (scrim-curve) falloff instead of a linear fade, so the glow has no visible edge or banding. */
   .bg-glow {
     background:
-      radial-gradient(closest-side at 35% 40%, var(--glow-a), transparent),
-      radial-gradient(closest-side at 70% 55%, var(--glow-b), transparent);
+      radial-gradient(closest-side at 35% 40%, color-mix(in oklab, var(--glow-a) 100%, transparent) 0.0%, color-mix(in oklab, var(--glow-a) 73.8%, transparent) 19.0%, color-mix(in oklab, var(--glow-a) 54.1%, transparent) 34.0%, color-mix(in oklab, var(--glow-a) 38.2%, transparent) 47.0%, color-mix(in oklab, var(--glow-a) 27.8%, transparent) 56.5%, color-mix(in oklab, var(--glow-a) 19.4%, transparent) 65.0%, color-mix(in oklab, var(--glow-a) 12.6%, transparent) 73.0%, color-mix(in oklab, var(--glow-a) 7.5%, transparent) 80.2%, color-mix(in oklab, var(--glow-a) 4.2%, transparent) 86.1%, color-mix(in oklab, var(--glow-a) 2.1%, transparent) 91.0%, color-mix(in oklab, var(--glow-a) 0.8%, transparent) 95.2%, color-mix(in oklab, var(--glow-a) 0.2%, transparent) 98.2%, color-mix(in oklab, var(--glow-a) 0%, transparent) 100.0%),
+      radial-gradient(closest-side at 70% 55%, color-mix(in oklab, var(--glow-b) 100%, transparent) 0.0%, color-mix(in oklab, var(--glow-b) 73.8%, transparent) 19.0%, color-mix(in oklab, var(--glow-b) 54.1%, transparent) 34.0%, color-mix(in oklab, var(--glow-b) 38.2%, transparent) 47.0%, color-mix(in oklab, var(--glow-b) 27.8%, transparent) 56.5%, color-mix(in oklab, var(--glow-b) 19.4%, transparent) 65.0%, color-mix(in oklab, var(--glow-b) 12.6%, transparent) 73.0%, color-mix(in oklab, var(--glow-b) 7.5%, transparent) 80.2%, color-mix(in oklab, var(--glow-b) 4.2%, transparent) 86.1%, color-mix(in oklab, var(--glow-b) 2.1%, transparent) 91.0%, color-mix(in oklab, var(--glow-b) 0.8%, transparent) 95.2%, color-mix(in oklab, var(--glow-b) 0.2%, transparent) 98.2%, color-mix(in oklab, var(--glow-b) 0%, transparent) 100.0%);
   }
 
   /* Cursor-following glow. --mx / --my are set from JS (see useSpotlight). */
@@ -159,7 +175,7 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 45%);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--accent-soft) 100%, transparent) 0.0%, color-mix(in oklab, var(--accent-soft) 73.8%, transparent) 8.6%, color-mix(in oklab, var(--accent-soft) 54.1%, transparent) 15.3%, color-mix(in oklab, var(--accent-soft) 38.2%, transparent) 21.1%, color-mix(in oklab, var(--accent-soft) 27.8%, transparent) 25.4%, color-mix(in oklab, var(--accent-soft) 19.4%, transparent) 29.2%, color-mix(in oklab, var(--accent-soft) 12.6%, transparent) 32.9%, color-mix(in oklab, var(--accent-soft) 7.5%, transparent) 36.1%, color-mix(in oklab, var(--accent-soft) 4.2%, transparent) 38.7%, color-mix(in oklab, var(--accent-soft) 2.1%, transparent) 41.0%, color-mix(in oklab, var(--accent-soft) 0.8%, transparent) 42.8%, color-mix(in oklab, var(--accent-soft) 0.2%, transparent) 44.2%, color-mix(in oklab, var(--accent-soft) 0%, transparent) 45.0%);
     opacity: 0;
     transition: opacity 300ms ease;
     pointer-events: none;
@@ -223,11 +239,15 @@
   .btn:active {
     scale: 0.97;
   }
+  /* Large on tablets and up; regular size on phones so button rows stay on one line. */
   .btn-lg {
-    @apply px-6 py-3 text-base;
+    @media (width >= 40rem) {
+      @apply px-6 py-3 text-base;
+    }
   }
+  /* Transparent border so primary and secondary buttons are exactly the same height side by side. */
   .btn-primary {
-    @apply bg-accent text-accent-fg shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_6px_20px_-8px_var(--accent)];
+    @apply border border-transparent bg-accent text-accent-fg shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_6px_20px_-8px_var(--accent)];
   }
   .btn-primary:hover {
     background-color: color-mix(in oklab, var(--accent), var(--fg) 12%);
@@ -289,8 +309,14 @@ html.has-custom-cursor [data-magnetic] {
 }
 
 /* Not positioned itself: each wrapper is its own fixed layer so mix-blend-mode reaches the page. */
+/* Ring and dot fade together from here, so they never show through each other mid-fade. */
 .cursor-root {
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.cursor-root[data-visible="true"] {
+  opacity: 1;
 }
 
 .cursor-ring-wrap,
@@ -300,12 +326,6 @@ html.has-custom-cursor [data-magnetic] {
   top: 0;
   z-index: 100;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-.cursor-root[data-visible="true"] .cursor-ring-wrap,
-.cursor-root[data-visible="true"] .cursor-dot-wrap {
-  opacity: 1;
 }
 
 .cursor-ring {

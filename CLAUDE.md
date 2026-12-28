@@ -130,6 +130,17 @@ Primitives live in `src/components/ui.tsx` (`Badge`, `TextLink`, `SectionHeading
 - **Headlines:** specific, not generic ("AI agents, LLM pipelines, and full-stack apps", not "Things I've built"). Don't add a label above a page title that repeats the nav.
 - **Images:** `ProjectImage` shows a shimmer until the image decodes, then fades it in. Project images are Sadat's own screenshots, framed by `scripts/generate-project-images.py`. Don't replace them with anything that isn't from the actual project.
 - **Spacing:** sections use `py-24 sm:py-32`. Related items within a group use 8–16px; separate groups use 32px or more.
+- **One hue per palette:** every gray in a palette shares a single hue (Paper 80°, Night and Forest 170°, matching the mint accent). Derive new grays from that hue rather than picking a stock gray.
+- **Shadows are tinted:** card shadows use the palette's `--shadow-tint` (warm brown on Paper, deep green on Night/Forest), never neutral black/gray. Primary buttons cast an accent-colored shadow.
+- **Gradients are eased:** glows use a multi-stop "scrim" falloff (see `.bg-glow` and `.spotlight`), not a two-stop linear fade, so there's no visible edge or banding.
+- **Metrics stand out:** wrap bullet text in `<Highlight text={...} />` so numbers ("30%", "60 FPS", "3.3 seconds") render bold in the foreground color.
+- **Small text is never thin:** anything at `text-xs` (12px) is at least `font-medium`. Nothing smaller than 12px.
+- **Quotes:** visible copy uses typographic quotes and apostrophes (’ “ ”), never straight ' ". Opening quotes hang into the margin (`hanging-punctuation`).
+- **Code:** code uses a font with a slashed zero (`font-variant-numeric: slashed-zero`; Menlo in generated images).
+- **Buttons:** primary and secondary are exactly the same height (the primary has a transparent border). Button rows must fit on one line down to 320px; `.btn-lg` only applies from 640px up, and long labels get a short form on the narrowest phones.
+- **Fade overlapping things as a group:** swap whole sets (e.g. the Projects grid on filter change), not individual overlapping items; `AnimatePresence mode="wait"` for swaps.
+- **Viewport height:** use `svh` (not `vh`/`dvh`) for anything full-screen, so mobile browser bars don't make it jump.
+- **Copy:** calls to action are direct and time-bound ("Contact me today"), without promising anything that isn't true.
 - **Motion = feedback:** hover nudges on arrows, press scale on buttons, "Copied" confirmation, filter re-layout, image fade-in. No looping or decorative animation.
 
 ## Theming
