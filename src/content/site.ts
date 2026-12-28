@@ -4,7 +4,7 @@ import type { Education, SkillGroup } from './types.ts';
 export const site = {
   name: 'Sadat Tanzim',
   initials: 'ST',
-  /** Header logo: a 96px square portrait (source in assets/avatar-source.webp), shown as a 32px circle. */
+  /** Header logo: a 96px square portrait made by scripts/generate-og.py --icons from assets/avatar-source.jpg, shown as a 32px circle. */
   avatar: '/images/avatar.webp',
   /**
    * Public URL of the deployed site, no trailing slash. Used for canonical links, Open Graph,
@@ -24,7 +24,7 @@ export const site = {
 
   about: [
     "I’m a Computer Science (Honours) student at the University of Windsor with a minor in Math. I enjoy creating software which takes something tedious and makes it automatic (like an AI agent for reviewing PRs or an LLM pipeline to triage maintenance calls etc.).",
-    "I am currently an Incoming Software Developer Intern at NatureFresh Farms. Here I will be developing and maintaining internal tools and systems for a top North American Greenhouse grower. I was a Machine Learning intern from Sept-Dec 2026 at Glendor where I worked on privacy preserving ML by testing out model inversion attacks and what kind of synthetic patient data they ran on. I am also part of the Embedded Software & Controls team at Formula Electric Windsor.",
+    "I am currently an Incoming Software Developer Intern at Nature Fresh Farms. Here I will be developing and maintaining internal tools and systems for a top North American Greenhouse grower. I was a Machine Learning intern from Sept-Dec 2026 at Glendor where I worked on privacy preserving ML by testing out model inversion attacks and what kind of synthetic patient data they ran on. I am also part of the Embedded Software & Controls team at Formula Electric Windsor.",
     'I like clean code and good docs and getting stuff out there that people can use.',
   ],
 } as const;

@@ -9,7 +9,8 @@ Writes:
   public/favicon-96.png          96x96 same, for high-resolution screens
   public/apple-touch-icon.png    180x180 iPhone home-screen icon (square; iOS rounds the corners)
 
-Icons are cropped from assets/avatar-source.webp; adjust FACE_CROP if that picture changes.
+Icons (and the header logo, public/images/avatar.webp) are cropped from assets/avatar-source.jpg;
+adjust HEADER_CROP / FACE_CROP if that photo changes. Only icons: python3 scripts/generate-og.py --icons
 
 Project data is read from src/content/projects.ts with a small regex parser, so re-run this
 after adding or renaming a project.
@@ -26,9 +27,11 @@ CHROME_CANDIDATES = [
 ]
 CHROME = next((c for c in CHROME_CANDIDATES if c and os.path.exists(c)), None)
 
-AVATAR = os.path.join(ROOT, 'assets', 'avatar-source.webp')
-AVATAR_SIZE = (723, 688)  # source pixels (width, height)
-FACE_CROP = (248, 55, 260)  # x, y, side of a square around the face: tight enough to read at 16-32px
+AVATAR = os.path.join(ROOT, 'assets', 'avatar-source.jpg')
+AVATAR_SIZE = (1500, 2000)  # source pixels (width, height)
+# x, y, side of square crops in source pixels. Change these if the photo changes.
+HEADER_CROP = (482, 972, 360)  # header logo: the face fills the circle
+FACE_CROP = (497, 990, 330)  # tab icons: tighter still, so the face reads at 16-32px
 
 FONTS = f'''
 @font-face {{ font-family: Inter; font-weight: 100 900;
@@ -82,9 +85,9 @@ def project_og(title: str, tagline: str, kind: str, cover: str, name: str) -> st
 ''')
 
 
-def icon(size: int, circle: bool) -> str:
-    """The face crop of the portrait, scaled to `size`; a circle on a transparent background, or a full square."""
-    x, y, side = FACE_CROP
+def icon(size: int, circle: bool, crop=None) -> str:
+    """A square crop of the portrait scaled to `size`; a circle on a transparent background, or a full square."""
+    x, y, side = crop or FACE_CROP
     scale = size / side
     bw, bh = AVATAR_SIZE[0] * scale, AVATAR_SIZE[1] * scale
     radius = '50%' if circle else '0'
@@ -139,6 +142,15 @@ def main():
 
 
 def write_icons():
+    # Header logo (shown as a 32px circle; 96px for sharp high-resolution screens), saved as WebP.
+    with tempfile.TemporaryDirectory() as tmp:
+        png = os.path.join(tmp, 'avatar.png')
+        render(icon(96, circle=False, crop=HEADER_CROP), png, 96, 96)
+        cwebp = shutil.which('cwebp')
+        if not cwebp:
+            raise SystemExit('cwebp is required for the header avatar (brew install webp).')
+        subprocess.run([cwebp, '-quiet', '-q', '90', '-m', '6', png, '-o', os.path.join(PUBLIC, 'images', 'avatar.webp')], check=True)
+        print('wrote public/images/avatar.webp')
     render(icon(48, circle=True), os.path.join(PUBLIC, 'favicon-48.png'), 48, 48, transparent=True)
     render(icon(96, circle=True), os.path.join(PUBLIC, 'favicon-96.png'), 96, 96, transparent=True)
     render(icon(180, circle=False), os.path.join(PUBLIC, 'apple-touch-icon.png'), 180, 180)

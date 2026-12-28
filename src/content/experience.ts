@@ -22,12 +22,11 @@ export const experience: Experience[] = [
     start: '2026-05',
     end: '2026-07',
     highlights: [
-      'Developed Python monitoring scripts auditing 10+ live web pages, detecting broken links and metadata defects.',
-      'Optimized 14+ service pages with structured schema markup and metadata, improving search click-through rate.',
-      'Migrated a React and Vite client portal into version control and recommended a higher-performance cloud server.',
-      'Flagged exposed API credentials in a client CRM environment file and escalated remediation to stakeholders.',
+      'Optimized 14+ pages for local search by adding LocalBusiness schema and meta tags, then requesting indexing.',
+      'Automated audits of 10+ live web pages by writing Python scripts that detect broken links and metadata defects.',
+      'Caught exposed API keys for 5 live services in a client CRM by auditing its repo and escalating them for rotation.',
     ],
-    tech: ['Python', 'React', 'Vite', 'SEO', 'Schema.org', 'Git'],
+    tech: ['Python', 'SEO', 'Schema.org', 'Git'],
   },
   {
     company: 'Formula Electric Windsor',
