@@ -7,6 +7,7 @@ import { Container } from '../components/Container';
 import { ExternalLink } from '../components/ExternalLink';
 import { ArrowRightIcon, ResumeIcon } from '../components/icons';
 import { ProjectCard } from '../components/ProjectCard';
+import { ScrambleText } from '../components/ScrambleText';
 import { SectionScroller } from '../components/SectionScroller';
 import { WarpCode } from '../components/WarpCode';
 import { Reveal, RevealGroup, RevealItem } from '../components/Reveal';
@@ -107,7 +108,8 @@ export default function Home() {
               {site.role} · {site.location}
             </motion.p>
             <motion.h1 variants={fadeUp} className="text-display mt-4">
-              {site.name}
+              {/* With the intro, the scramble lines up with the name fading in (.hero-text-intro). */}
+              <ScrambleText text={site.name} start={photo !== 'wait'} delay={photo === 'play' ? 1150 : 0} />
             </motion.h1>
             <motion.p variants={fadeUp} className="text-lead mt-6 max-w-xl sm:text-2xl">
               {site.headline}
