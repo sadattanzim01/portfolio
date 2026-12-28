@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom';
 export type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme';
-const THEME_COLOR: Record<Theme, string> = { dark: '#08090a', light: '#f7f4ee' };
+const THEME_COLOR: Record<Theme, string> = { dark: '#06090b', light: '#f7f4ee' };
 
 function readTheme(): Theme {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light';

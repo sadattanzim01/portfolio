@@ -132,7 +132,7 @@ Primitives live in `src/components/ui.tsx` (`Badge`, `TextLink`, `SectionHeading
 - **Headlines:** specific, not generic ("AI agents, LLM pipelines, and full-stack apps", not "Things I've built"). Don't add a label above a page title that repeats the nav.
 - **Images:** `ProjectImage` shows a shimmer until the image decodes, then fades it in. Project images are Sadat's own screenshots, framed by `scripts/generate-project-images.py`. Don't replace them with anything that isn't from the actual project.
 - **Spacing:** sections use `py-24 sm:py-32`. Related items within a group use 8–16px; separate groups use 32px or more.
-- **One hue per palette:** every gray in a palette shares a single hue (Paper 80°, Night and Forest 170°, matching the mint accent). Derive new grays from that hue rather than picking a stock gray.
+- **One hue per palette:** every gray in a palette shares a single hue (Paper 80°, Night and Ice 230°, Forest 170°). Derive new grays from that hue rather than picking a stock gray.
 - **Shadows are tinted:** card shadows use the palette's `--shadow-tint` (warm brown on Paper, deep green on Night/Forest), never neutral black/gray. Primary buttons cast an accent-colored shadow.
 - **Gradients are eased:** glows use a multi-stop "scrim" falloff (see `.bg-glow` and `.spotlight`), not a two-stop linear fade, so there's no visible edge or banding.
 - **Metrics stand out:** wrap bullet text in `<Highlight text={...} />` so numbers ("30%", "60 FPS", "3.3 seconds") render bold in the foreground color.
@@ -147,10 +147,16 @@ Primitives live in `src/components/ui.tsx` (`Badge`, `TextLink`, `SectionHeading
 
 ## Theming
 
-Dark-first with a light toggle (circular reveal via the View Transitions API, saved in `localStorage`). There are three palettes in `src/index.css`, each with its own character:
-- **Night** (dark mode): deep graphite, mint accent, cards with a top highlight that glow on hover.
+Dark-first with a light toggle (circular reveal via the View Transitions API, saved in `localStorage`). There are four palettes in `src/index.css`, each with its own character:
+- **Night** (dark mode) follows **60-30-10**:
+  - 60% cool near-black (`#06090b`) for the page, cards and pop-ups.
+  - 30% ice white (`#eaf5fb`) for text and the Ice bands.
+  - 10% aurora green (`#33f5a0`) for primary buttons, links, active states, ticks and glows.
+  
+  Cards have a top highlight and glow on hover. Keep accent use small: don't fill large areas with aurora green.
+- **Ice**: cool white with a deep aurora accent (`#00744f`), used for the `theme-invert` bands in dark mode.
 - **Paper** (light mode): warm paper, deep emerald, cards that lift on soft shadows, and a warm sunrise glow behind the hero.
-- **Forest**: deep green ink, used for the `theme-invert` bands in light mode. In dark mode those bands use Paper.
+- **Forest**: deep green ink, used for the `theme-invert` bands in light mode.
 
 Cards use `.card` / `shadow-card` and `hover:shadow-card-hover`, and the hero glow uses `.bg-glow`; all follow the palette. Colors are CSS variables (`bg`, `surface`, `elevated`, `overlay`, `overlay-line`, `fg`, `muted`, `subtle`, `line`, `accent`), exposed as Tailwind utilities (`bg-bg`, `text-muted`, `border-line`, ...). Always use these tokens, never raw colors, so both themes work.
 

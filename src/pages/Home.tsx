@@ -153,7 +153,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Selected work: inverted band (Paper in dark mode, Forest in light mode) */}
+      {/* Selected work: inverted band (Ice in dark mode, Forest in light mode) */}
       {lead && (
         <section ref={workRef} id="projects" tabIndex={-1} className="outline-none theme-invert bg-bg py-24 text-fg sm:py-32" aria-labelledby="work-heading">
           <Container>

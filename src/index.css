@@ -6,11 +6,12 @@
  * Theme tokens. Utilities like bg-bg, text-fg, border-line and text-accent read these
  * variables, so any subtree can switch palettes just by redefining them.
  *
- * Three palettes, each with its own character (not just an inversion):
- *   Night  (dark mode):        deep graphite, mint accent, cards glow on hover
+ * Four palettes, each with its own character (not just an inversion):
+ *   Night  (dark mode):        60-30-10: cool near-black, ice white, aurora green; cards glow on hover
+ *   Ice    (bands in dark):    cool white, deep aurora accent, used by .theme-invert sections in dark mode
  *   Paper  (light mode):       warm paper, deep emerald, cards lift on soft shadows
  *   Forest (bands in light):   deep green ink, used by .theme-invert sections in light mode
- * In dark mode, .theme-invert sections use Paper.
+ * In dark mode, .theme-invert sections use Ice (cool white), the "30" of Night's 60-30-10.
  * All text tokens pass WCAG AA (4.5:1) on bg, surface and elevated within their palette.
  */
 @theme inline {
@@ -37,9 +38,8 @@
   --color-accent-soft: var(--accent-soft);
 }
 
-/* Paper: the page in light mode, and .theme-invert bands in dark mode. */
-:root,
-.dark .theme-invert {
+/* Paper: the page in light mode. */
+:root {
   --bg: #f7f4ee;
   --surface: #f0ebe3;
   --elevated: #fffdf8;
@@ -61,29 +61,55 @@
   color-scheme: light;
 }
 
-/* Night: the page in dark mode. Elevation gets lighter toward the viewer, in clear steps on
-   one hue (OKLCH 170°): bg (L 0.135) < surface insets (0.175) < cards (0.225) < pop-ups (0.28). */
+/* Night: the page in dark mode, built on 60-30-10:
+     60  cool near-black: page, cards, pop-ups (one hue, OKLCH 230°; lighter = further forward:
+         bg L 0.135 < surface 0.175 < elevated 0.225 < overlay 0.28)
+     30  ice white: text and the .theme-invert bands (the Ice palette below)
+     10  aurora green: primary buttons, links, active states, glows */
 .dark {
-  --bg: #070909;
-  --surface: #0e1210;
-  --elevated: #191d1b;
-  --overlay: #262a28;
-  --overlay-line: #3c413f;
-  --fg: #f2f5f4;
-  --muted: #b6bdba;
-  --subtle: #949a98;
-  --line: #2b2f2d;
-  --accent: #34d399;
-  --accent-fg: #022c22;
-  --accent-soft: rgb(52 211 153 / 0.12);
-  --dot: #252928;
-  --glow-a: rgb(52 211 153 / 0.2);
-  --glow-b: rgb(52 211 153 / 0.08);
-  --shadow-tint: 0 3 1;
-  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.9);
-  --card-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(52 211 153 / 0.22),
-    0 24px 60px -24px rgb(52 211 153 / 0.35);
+  --bg: #06090b;
+  --surface: #0d1114;
+  --elevated: #171d20;
+  --overlay: #242a2d;
+  --overlay-line: #3a4145;
+  --fg: #eaf5fb;
+  --muted: #bfc9cf;
+  --subtle: #99a3a9;
+  --line: #282f32;
+  --accent: #33f5a0;
+  --accent-fg: #012f1c;
+  --accent-soft: rgb(51 245 160 / 0.12);
+  --dot: #1d2326;
+  --glow-a: rgb(51 245 160 / 0.18);
+  --glow-b: rgb(47 216 208 / 0.08); /* a touch of teal, like an aurora's edge */
+  --shadow-tint: 0 4 8;
+  --card-shadow: inset 0 1px 0 rgb(234 245 251 / 0.05), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.9);
+  --card-shadow-hover: inset 0 1px 0 rgb(234 245 251 / 0.07), 0 0 0 1px rgb(51 245 160 / 0.22),
+    0 24px 60px -24px rgb(51 245 160 / 0.3);
   color-scheme: dark;
+}
+
+/* Ice: .theme-invert bands in dark mode (the "30"). Cool white on the Night hue, deep aurora accent. */
+.dark .theme-invert {
+  --bg: #ecf5fa;
+  --surface: #e1ebf1;
+  --elevated: #f7fcfe;
+  --overlay: #ffffff;
+  --overlay-line: #d4dee4;
+  --fg: #0c181d;
+  --muted: #3a474e;
+  --subtle: #536067;
+  --line: #d4dee4;
+  --accent: #00744f;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(0 116 79 / 0.1);
+  --dot: #ccd8de;
+  --glow-a: rgb(51 245 160 / 0.14);
+  --glow-b: rgb(47 216 208 / 0.12);
+  --shadow-tint: 20 44 58; /* cool slate, never neutral gray */
+  --card-shadow: 0 1px 2px rgb(var(--shadow-tint) / 0.07), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.18);
+  --card-shadow-hover: 0 2px 4px rgb(var(--shadow-tint) / 0.08), 0 22px 44px -18px rgb(var(--shadow-tint) / 0.34);
+  color-scheme: light;
 }
 
 /* Forest: .theme-invert bands in light mode. */
@@ -110,7 +136,7 @@
   color-scheme: dark;
 }
 
-/* Card elevation: soft shadows on Paper, a top highlight plus accent glow on Night/Forest. */
+/* Card elevation: soft shadows on Paper/Ice, a top highlight plus accent glow on Night/Forest. */
 @utility shadow-card {
   box-shadow: var(--card-shadow);
 }

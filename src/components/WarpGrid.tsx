@@ -52,7 +52,7 @@ export function WarpGrid({ play }: { play: boolean }) {
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.scale(dpr, dpr);
-    ctx.strokeStyle = getComputedStyle(canvas).getPropertyValue('--accent').trim() || '#34d399';
+    ctx.strokeStyle = getComputedStyle(canvas).getPropertyValue('--accent').trim() || '#33f5a0';
     ctx.lineWidth = 1;
 
     let frame = 0;

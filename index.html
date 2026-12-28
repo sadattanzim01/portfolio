@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#08090a" />
+    <meta name="theme-color" content="#06090b" />
     <meta name="color-scheme" content="dark light" />
     <!-- Replaced per route at build time (build/seo.ts) and kept in sync on navigation (src/lib/meta.ts). -->
     <!-- meta:start -->
@@ -22,7 +22,7 @@
           dark = saved ? saved === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
         } catch (e) {}
         document.documentElement.classList.toggle('dark', dark);
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#08090a' : '#f7f4ee');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#06090b' : '#f7f4ee');
       })();
     </script>
   </head>
