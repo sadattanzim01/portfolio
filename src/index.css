@@ -487,16 +487,17 @@ html {
 }
 
 /* Home hero photo: eased fade into the page on the left and bottom, so the text side stays clean.
-   The left fade is a 200%-wide mask layer, so the intro can slide it out of the way. */
+   Both fades are double-size mask layers (the extra half is solid), so the intro can start
+   with them parked off the photo and slide them in as it settles. */
 .hero-photo {
-  -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.000) 0.0%, rgb(0 0 0 / 0.002) 0.5%, rgb(0 0 0 / 0.008) 1.4%, rgb(0 0 0 / 0.021) 2.7%, rgb(0 0 0 / 0.042) 4.2%, rgb(0 0 0 / 0.075) 5.9%, rgb(0 0 0 / 0.126) 8.1%, rgb(0 0 0 / 0.194) 10.5%, rgb(0 0 0 / 0.278) 13.1%, rgb(0 0 0 / 0.382) 15.9%, rgb(0 0 0 / 0.541) 19.8%, rgb(0 0 0 / 0.738) 24.3%, rgb(0 0 0 / 1.000) 30.0%, rgb(0 0 0) 100%), linear-gradient(to bottom, rgb(0 0 0 / 1.000) 75.0%, rgb(0 0 0 / 0.738) 79.8%, rgb(0 0 0 / 0.541) 83.5%, rgb(0 0 0 / 0.382) 86.8%, rgb(0 0 0 / 0.278) 89.1%, rgb(0 0 0 / 0.194) 91.2%, rgb(0 0 0 / 0.126) 93.2%, rgb(0 0 0 / 0.075) 95.0%, rgb(0 0 0 / 0.042) 96.5%, rgb(0 0 0 / 0.021) 97.8%, rgb(0 0 0 / 0.008) 98.8%, rgb(0 0 0 / 0.002) 99.5%, rgb(0 0 0 / 0.000) 100.0%);
-  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.000) 0.0%, rgb(0 0 0 / 0.002) 0.5%, rgb(0 0 0 / 0.008) 1.4%, rgb(0 0 0 / 0.021) 2.7%, rgb(0 0 0 / 0.042) 4.2%, rgb(0 0 0 / 0.075) 5.9%, rgb(0 0 0 / 0.126) 8.1%, rgb(0 0 0 / 0.194) 10.5%, rgb(0 0 0 / 0.278) 13.1%, rgb(0 0 0 / 0.382) 15.9%, rgb(0 0 0 / 0.541) 19.8%, rgb(0 0 0 / 0.738) 24.3%, rgb(0 0 0 / 1.000) 30.0%, rgb(0 0 0) 100%), linear-gradient(to bottom, rgb(0 0 0 / 1.000) 75.0%, rgb(0 0 0 / 0.738) 79.8%, rgb(0 0 0 / 0.541) 83.5%, rgb(0 0 0 / 0.382) 86.8%, rgb(0 0 0 / 0.278) 89.1%, rgb(0 0 0 / 0.194) 91.2%, rgb(0 0 0 / 0.126) 93.2%, rgb(0 0 0 / 0.075) 95.0%, rgb(0 0 0 / 0.042) 96.5%, rgb(0 0 0 / 0.021) 97.8%, rgb(0 0 0 / 0.008) 98.8%, rgb(0 0 0 / 0.002) 99.5%, rgb(0 0 0 / 0.000) 100.0%);
-  -webkit-mask-size: 200% 100%, 100% 100%;
-  mask-size: 200% 100%, 100% 100%;
+  -webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.000) 0.0%, rgb(0 0 0 / 0.002) 0.5%, rgb(0 0 0 / 0.008) 1.4%, rgb(0 0 0 / 0.021) 2.7%, rgb(0 0 0 / 0.042) 4.2%, rgb(0 0 0 / 0.075) 5.9%, rgb(0 0 0 / 0.126) 8.1%, rgb(0 0 0 / 0.194) 10.5%, rgb(0 0 0 / 0.278) 13.1%, rgb(0 0 0 / 0.382) 15.9%, rgb(0 0 0 / 0.541) 19.8%, rgb(0 0 0 / 0.738) 24.3%, rgb(0 0 0 / 1.000) 30.0%, rgb(0 0 0) 100%), linear-gradient(to bottom, rgb(0 0 0) 0%, rgb(0 0 0 / 1.000) 87.50%, rgb(0 0 0 / 0.738) 89.88%, rgb(0 0 0 / 0.541) 91.75%, rgb(0 0 0 / 0.382) 93.38%, rgb(0 0 0 / 0.278) 94.56%, rgb(0 0 0 / 0.194) 95.62%, rgb(0 0 0 / 0.126) 96.62%, rgb(0 0 0 / 0.075) 97.53%, rgb(0 0 0 / 0.042) 98.26%, rgb(0 0 0 / 0.021) 98.88%, rgb(0 0 0 / 0.008) 99.40%, rgb(0 0 0 / 0.002) 99.78%, rgb(0 0 0 / 0.000) 100.00%);
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.000) 0.0%, rgb(0 0 0 / 0.002) 0.5%, rgb(0 0 0 / 0.008) 1.4%, rgb(0 0 0 / 0.021) 2.7%, rgb(0 0 0 / 0.042) 4.2%, rgb(0 0 0 / 0.075) 5.9%, rgb(0 0 0 / 0.126) 8.1%, rgb(0 0 0 / 0.194) 10.5%, rgb(0 0 0 / 0.278) 13.1%, rgb(0 0 0 / 0.382) 15.9%, rgb(0 0 0 / 0.541) 19.8%, rgb(0 0 0 / 0.738) 24.3%, rgb(0 0 0 / 1.000) 30.0%, rgb(0 0 0) 100%), linear-gradient(to bottom, rgb(0 0 0) 0%, rgb(0 0 0 / 1.000) 87.50%, rgb(0 0 0 / 0.738) 89.88%, rgb(0 0 0 / 0.541) 91.75%, rgb(0 0 0 / 0.382) 93.38%, rgb(0 0 0 / 0.278) 94.56%, rgb(0 0 0 / 0.194) 95.62%, rgb(0 0 0 / 0.126) 96.62%, rgb(0 0 0 / 0.075) 97.53%, rgb(0 0 0 / 0.042) 98.26%, rgb(0 0 0 / 0.021) 98.88%, rgb(0 0 0 / 0.008) 99.40%, rgb(0 0 0 / 0.002) 99.78%, rgb(0 0 0 / 0.000) 100.00%);
+  -webkit-mask-size: 200% 100%, 100% 200%;
+  mask-size: 200% 100%, 100% 200%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  -webkit-mask-position: 0 0, 0 0;
-  mask-position: 0 0, 0 0;
+  -webkit-mask-position: 0 0, 0 100%;
+  mask-position: 0 0, 0 100%;
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -516,29 +517,35 @@ html {
   }
 }
 .photo-reveal {
-  animation: photo-reveal 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: photo-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Home intro, first load only: the photo opens in the middle of the hero, then slides to
-   the right while its left fade comes in (the text fades in from Home.tsx at 0.8s).
-   -36.2% of the photo's width (58% of the hero) puts its centre on the hero's centre. */
-@keyframes hero-photo-aside {
+/* Home intro, first load only (timeline in ms; WarpGrid.tsx follows the same one):
+     0–700     photo opens full-bleed across the hero (.photo-reveal), warped grid bulges out
+     650–1500  photo shrinks into the right 58% while its fades slide in; the grid pinches in and fades
+     1150–1850 text fades up */
+@keyframes hero-photo-settle {
   from {
-    translate: -36.2% 0;
+    width: 100%;
     -webkit-mask-position: 100% 0, 0 0;
     mask-position: 100% 0, 0 0;
   }
+  /* The fades land early, so the shrinking photo never shows a hard edge. */
+  45% {
+    -webkit-mask-position: 0 0, 0 100%;
+    mask-position: 0 0, 0 100%;
+  }
   to {
-    translate: 0 0;
-    -webkit-mask-position: 0 0, 0 0;
-    mask-position: 0 0, 0 0;
+    width: 58%;
+    -webkit-mask-position: 0 0, 0 100%;
+    mask-position: 0 0, 0 100%;
   }
 }
 .hero-photo-intro {
-  animation: hero-photo-aside 800ms cubic-bezier(0.45, 0, 0.2, 1) 650ms both;
+  animation: hero-photo-settle 850ms cubic-bezier(0.7, 0, 0.2, 1) 650ms both;
 }
-/* The text fades up once the photo starts moving aside. CSS animations outrank Motion's
-   inline styles, so this works on first load, where Motion skips entrance animations. */
+/* CSS animations outrank Motion's inline styles, so this works on first load,
+   where Motion skips entrance animations. */
 @keyframes hero-text-in {
   from {
     opacity: 0;
@@ -548,11 +555,11 @@ html {
 .hero-text-intro > * {
   animation: hero-text-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.hero-text-intro > :nth-child(1) { animation-delay: 800ms; }
-.hero-text-intro > :nth-child(2) { animation-delay: 850ms; }
-.hero-text-intro > :nth-child(3) { animation-delay: 900ms; }
-.hero-text-intro > :nth-child(4) { animation-delay: 950ms; }
-.hero-text-intro > :nth-child(5) { animation-delay: 1050ms; }
+.hero-text-intro > :nth-child(1) { animation-delay: 1150ms; }
+.hero-text-intro > :nth-child(2) { animation-delay: 1200ms; }
+.hero-text-intro > :nth-child(3) { animation-delay: 1250ms; }
+.hero-text-intro > :nth-child(4) { animation-delay: 1300ms; }
+.hero-text-intro > :nth-child(5) { animation-delay: 1400ms; }
 .hero-photo-intro.is-waiting,
 .hero-photo-intro.is-waiting .photo-reveal,
 .hero-text-intro.is-waiting > * {

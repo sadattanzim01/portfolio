@@ -8,6 +8,7 @@ import { ExternalLink } from '../components/ExternalLink';
 import { ArrowRightIcon, ResumeIcon } from '../components/icons';
 import { ProjectCard } from '../components/ProjectCard';
 import { SectionScroller } from '../components/SectionScroller';
+import { WarpGrid } from '../components/WarpGrid';
 import { Reveal, RevealGroup, RevealItem } from '../components/Reveal';
 import { ICON, SectionHeading, TextLink } from '../components/ui';
 import { experience, featuredProjects, projects } from '../lib/content';
@@ -16,7 +17,7 @@ import { ease, fadeUp, stagger } from '../lib/motion';
 import { HOME_SECTIONS } from '../lib/nav';
 import { useSection } from '../lib/sections';
 
-/** The hero intro (photo reveal → slide aside → text in) plays once per page load. */
+/** The hero intro (full-bleed photo + warped grid → photo settles right → text in) plays once per page load. */
 let introPlayed = false;
 /** The photo only shows from lg up, so the intro only plays there. */
 function canPlayIntro() {
@@ -30,7 +31,7 @@ function canPlayIntro() {
 export default function Home() {
   const [intro] = useState(canPlayIntro);
   // 'wait' holds the photo animation until the image has loaded; if that takes too long
-  // the intro is skipped, so the photo never pops into the middle over visible text.
+  // the intro is skipped, so the photo never fills the hero over visible text.
   const [photo, setPhoto] = useState<'wait' | 'play' | 'skip'>(intro ? 'wait' : 'skip');
   // One photo per theme; only the one for the current theme is displayed (and loaded eagerly).
   const [startDark] = useState(() => document.documentElement.classList.contains('dark'));
@@ -86,6 +87,7 @@ export default function Home() {
             })}
           </div>
         </div>
+        {photo !== 'skip' && <WarpGrid play={photo === 'play'} />}
         <div className="bg-glow pointer-events-none absolute -top-56 left-1/2 h-[640px] w-[1100px] -translate-x-1/2" aria-hidden="true" />
         <Container className="relative flex flex-col justify-center pb-24 pt-16 sm:pb-32 sm:pt-24 lg:min-h-[min(820px,calc(100svh-4rem))] lg:pb-24">
           <motion.div initial="hidden" animate="show" variants={stagger(0.05)} className={`lg:max-w-[58%] ${introClass('hero-text-intro')}`}>
