@@ -95,7 +95,7 @@ export default function Home() {
             </div>
           </div>
         </motion.div>
-        {photo !== 'skip' && <WarpCode play={photo === 'play'} />}
+        <WarpCode intro={photo !== 'skip'} play={photo === 'play'} />
         <motion.div
           className="bg-glow pointer-events-none absolute -top-56 left-1/2 h-[640px] w-[1100px] -translate-x-1/2"
           style={depth(glowY)}
