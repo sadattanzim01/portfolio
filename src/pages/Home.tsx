@@ -8,7 +8,7 @@ import { ExternalLink } from '../components/ExternalLink';
 import { ArrowRightIcon, ResumeIcon } from '../components/icons';
 import { ProjectCard } from '../components/ProjectCard';
 import { SectionScroller } from '../components/SectionScroller';
-import { WarpGrid } from '../components/WarpGrid';
+import { WarpCode } from '../components/WarpCode';
 import { Reveal, RevealGroup, RevealItem } from '../components/Reveal';
 import { ICON, SectionHeading, TextLink } from '../components/ui';
 import { experience, featuredProjects, projects } from '../lib/content';
@@ -17,7 +17,7 @@ import { ease, fadeUp, stagger } from '../lib/motion';
 import { HOME_SECTIONS } from '../lib/nav';
 import { useSection } from '../lib/sections';
 
-/** The hero intro (full-bleed photo + warped grid → photo settles right → text in) plays once per page load. */
+/** The hero intro (full-bleed photo + warped code → photo settles right → text in) plays once per page load. */
 let introPlayed = false;
 /** The photo only shows from lg up, so the intro only plays there. */
 function canPlayIntro() {
@@ -95,7 +95,7 @@ export default function Home() {
             </div>
           </div>
         </motion.div>
-        {photo !== 'skip' && <WarpGrid play={photo === 'play'} />}
+        {photo !== 'skip' && <WarpCode play={photo === 'play'} />}
         <motion.div
           className="bg-glow pointer-events-none absolute -top-56 left-1/2 h-[640px] w-[1100px] -translate-x-1/2"
           style={depth(glowY)}

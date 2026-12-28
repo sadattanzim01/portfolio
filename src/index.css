@@ -561,9 +561,9 @@ html {
   animation: photo-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Home intro, first load only (timeline in ms; WarpGrid.tsx follows the same one):
-     0–700     photo opens full-bleed across the hero (.photo-reveal), warped grid bulges out
-     650–1500  photo shrinks into the right 58% while its fades slide in; the grid pinches in and fades
+/* Home intro, first load only (timeline in ms; WarpCode.tsx follows the same one):
+     0–700     photo opens full-bleed across the hero (.photo-reveal), warped code bulges out
+     650–1500  photo shrinks into the right 58% while its fades slide in; the code pinches in and fades
      1150–1850 text fades up */
 @keyframes hero-photo-settle {
   from {
