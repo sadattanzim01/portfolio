@@ -138,8 +138,8 @@ export function Header() {
                 </ExternalLink>
               );
             })}
-            <ExternalLink href={site.resume} className="btn btn-secondary ml-1 !py-1.5 !pl-3 !pr-3.5">
-              <ResumeIcon size={16} /> Resume
+            <ExternalLink href={site.resume} className="btn btn-secondary ml-1 !py-2">
+              <ResumeIcon size={16} /> View resume
             </ExternalLink>
           </div>
           <ThemeToggle />
@@ -184,7 +184,7 @@ export function Header() {
             </ul>
             <div className="flex items-center gap-2 px-4 pb-5 pt-3">
               <ExternalLink href={site.resume} className="btn btn-secondary">
-                <ResumeIcon size={16} /> Resume
+                <ResumeIcon size={16} /> View resume
               </ExternalLink>
               {socials.map((s) => {
                 const Icon = SOCIAL_ICONS[s.icon];

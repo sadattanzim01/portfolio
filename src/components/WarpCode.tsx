@@ -130,7 +130,7 @@ function prepare(canvas: HTMLCanvasElement): Setup | null {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const css = getComputedStyle(canvas);
   const tex = paintCode(w, h, dpr, {
-    keyword: css.getPropertyValue('--accent').trim() || '#33f5a0',
+    keyword: css.getPropertyValue('--accent').trim() || '#68e3a8',
     text: css.getPropertyValue('--subtle').trim() || '#99a3a9',
   });
   const cols = Math.ceil(w / TILE);

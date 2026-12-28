@@ -110,7 +110,7 @@ export function ProjectCard({
 
       <div className={`flex flex-1 flex-col ${feature ? 'p-6 sm:p-8 lg:p-10' : 'p-6'}`}>
         {/* Group 1: what it is */}
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-baseline justify-between gap-4">
           <ProjectBadges project={project} />
           <time dateTime={project.date} className="ml-auto shrink-0 text-xs font-medium text-muted tabular-nums">
             {formatMonth(project.date)}

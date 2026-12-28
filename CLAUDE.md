@@ -133,9 +133,15 @@ Primitives live in `src/components/ui.tsx` (`Badge`, `TextLink`, `SectionHeading
 - **Images:** `ProjectImage` shows a shimmer until the image decodes, then fades it in. Project images are Sadat's own screenshots, framed by `scripts/generate-project-images.py`. Don't replace them with anything that isn't from the actual project.
 - **Spacing:** sections use `py-24 sm:py-32`. Related items within a group use 8–16px; separate groups use 32px or more.
 - **One hue per palette:** every gray in a palette shares a single hue (Paper 80°, Night and Ice 230°, Forest 170°). Derive new grays from that hue rather than picking a stock gray.
-- **Shadows are tinted:** card shadows use the palette's `--shadow-tint` (warm brown on Paper, cool slate on Ice, deep blue-black on Night, deep green on Forest), never neutral black/gray. Primary buttons cast an accent-colored shadow.
+- **Shadows are tinted and layered:** card shadows stack a contact, short and ambient shadow, and use the palette's `--shadow-tint` (warm brown on Paper, cool slate on Ice, deep blue-black on Night, deep green on Forest), never neutral black/gray. Primary buttons cast an accent-colored shadow.
 - **Gradients are eased:** glows use a multi-stop "scrim" falloff (see `.bg-glow` and `.spotlight`), not a two-stop linear fade, so there's no visible edge or banding.
 - **Metrics stand out:** wrap bullet text in `<Highlight text={...} />` so numbers ("30%", "60 FPS", "3.3 seconds") render bold in the foreground color.
+- **Text on color is tinted:** text on the accent uses `--accent-fg`, a white or ink carrying the accent's hue (`#edfbf3` on Paper and Ice), never pure white or black.
+- **Headings:** `h1`–`h3` default to line-height 1.25 (the display, title and heading classes go tighter). Leave more space above a heading than below it.
+- **Alignment:** long text is left-aligned (never centered). Rows that mix text sizes align on the baseline (`items-baseline`, or `items-baseline-last` for a link beside a heading block). Numbers in columns (dates, counts) are right-aligned.
+- **Spacing:** the gap between a small label and what it labels is about the label's own text height (`mt-3`). Buttons and pills have about twice as much padding on the sides as on top; a button's text is about half its height.
+- **Sentence case** everywhere, including tags and skill groups ("Prompt engineering", "Databases & tools"); only proper nouns and job titles are capitalized.
+- **Buttons say what they do:** "View resume", not "Resume".
 - **Small text is never thin:** anything at `text-xs` (12px) is at least `font-medium`. Nothing smaller than 12px.
 - **Quotes:** visible copy uses typographic quotes and apostrophes (’ “ ”), never straight ' ". Opening quotes hang into the margin (`hanging-punctuation`).
 - **Code:** code uses a font with a slashed zero (`font-variant-numeric: slashed-zero`; Menlo in generated images).
@@ -151,7 +157,7 @@ Dark-first with a light toggle (circular reveal via the View Transitions API, sa
 - **Night** (dark mode) follows **60-30-10**:
   - 60% cool near-black (`#06090b`) for the page, cards and pop-ups.
   - 30% ice white (`#eaf5fb`) for text and the Ice bands.
-  - 10% aurora green (`#33f5a0`) for primary buttons, links, active states, ticks and glows.
+  - 10% aurora green (`#68e3a8`, muted rather than neon) for primary buttons, links, active states, ticks and glows.
   
   Cards have a top highlight and glow on hover. Keep accent use small: don't fill large areas with aurora green.
 - **Ice**: cool white with a deep aurora accent (`#00744f`), used for the `theme-invert` bands in dark mode.

@@ -50,14 +50,17 @@
   --subtle: #5d5951;
   --line: #e3ddd2;
   --accent: #03684b;
-  --accent-fg: #ffffff;
+  --accent-fg: #edfbf3; /* text on the accent: a white tinted with the accent's own hue */
   --accent-soft: rgb(3 104 75 / 0.1);
   --dot: #d7cfc2;
   --glow-a: rgb(245 158 11 / 0.16);
   --glow-b: rgb(16 185 129 / 0.14);
   --shadow-tint: 56 43 25; /* shadows take the paper's warm hue, never neutral gray */
-  --card-shadow: 0 1px 2px rgb(var(--shadow-tint) / 0.07), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.18);
-  --card-shadow-hover: 0 2px 4px rgb(var(--shadow-tint) / 0.08), 0 22px 44px -18px rgb(var(--shadow-tint) / 0.36);
+  /* Layered: a tight contact shadow, a short one and a soft ambient one, like real light. */
+  --card-shadow: 0 1px 1px rgb(var(--shadow-tint) / 0.05), 0 2px 4px -1px rgb(var(--shadow-tint) / 0.06),
+    0 8px 16px -6px rgb(var(--shadow-tint) / 0.08), 0 20px 40px -16px rgb(var(--shadow-tint) / 0.12);
+  --card-shadow-hover: 0 1px 1px rgb(var(--shadow-tint) / 0.05), 0 4px 8px -2px rgb(var(--shadow-tint) / 0.07),
+    0 16px 32px -10px rgb(var(--shadow-tint) / 0.12), 0 32px 64px -24px rgb(var(--shadow-tint) / 0.22);
   color-scheme: light;
 }
 
@@ -65,7 +68,8 @@
      60  cool near-black: page, cards, pop-ups (one hue, OKLCH 230°; lighter = further forward:
          bg L 0.135 < surface 0.175 < elevated 0.225 < overlay 0.28)
      30  ice white: text and the .theme-invert bands (the Ice palette below)
-     10  aurora green: primary buttons, links, active states, glows */
+     10  aurora green: primary buttons, links, active states, glows. Muted (OKLCH chroma 0.14, not a
+         neon 0.19) so it doesn't vibrate against the near-black. */
 .dark {
   --bg: #06090b;
   --surface: #0d1114;
@@ -76,16 +80,17 @@
   --muted: #bfc9cf;
   --subtle: #99a3a9;
   --line: #282f32;
-  --accent: #33f5a0;
+  --accent: #68e3a8;
   --accent-fg: #012f1c;
-  --accent-soft: rgb(51 245 160 / 0.12);
+  --accent-soft: rgb(104 227 168 / 0.12);
   --dot: #1d2326;
-  --glow-a: rgb(51 245 160 / 0.18);
-  --glow-b: rgb(47 216 208 / 0.08); /* a touch of teal, like an aurora's edge */
+  --glow-a: rgb(104 227 168 / 0.16);
+  --glow-b: rgb(104 227 168 / 0.06);
   --shadow-tint: 0 4 8;
-  --card-shadow: inset 0 1px 0 rgb(234 245 251 / 0.05), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.9);
-  --card-shadow-hover: inset 0 1px 0 rgb(234 245 251 / 0.07), 0 0 0 1px rgb(51 245 160 / 0.22),
-    0 24px 60px -24px rgb(51 245 160 / 0.3);
+  --card-shadow: inset 0 1px 0 rgb(234 245 251 / 0.05), 0 1px 2px rgb(var(--shadow-tint) / 0.6),
+    0 8px 24px -12px rgb(var(--shadow-tint) / 0.9), 0 24px 48px -20px rgb(var(--shadow-tint) / 0.7);
+  --card-shadow-hover: inset 0 1px 0 rgb(234 245 251 / 0.07), 0 0 0 1px rgb(104 227 168 / 0.2),
+    0 2px 4px rgb(var(--shadow-tint) / 0.6), 0 24px 60px -24px rgb(104 227 168 / 0.26);
   color-scheme: dark;
 }
 
@@ -101,14 +106,16 @@
   --subtle: #536067;
   --line: #d4dee4;
   --accent: #00744f;
-  --accent-fg: #ffffff;
+  --accent-fg: #edfbf3;
   --accent-soft: rgb(0 116 79 / 0.1);
   --dot: #ccd8de;
-  --glow-a: rgb(51 245 160 / 0.14);
-  --glow-b: rgb(47 216 208 / 0.12);
+  --glow-a: rgb(104 227 168 / 0.14);
+  --glow-b: rgb(104 227 168 / 0.08);
   --shadow-tint: 20 44 58; /* cool slate, never neutral gray */
-  --card-shadow: 0 1px 2px rgb(var(--shadow-tint) / 0.07), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.18);
-  --card-shadow-hover: 0 2px 4px rgb(var(--shadow-tint) / 0.08), 0 22px 44px -18px rgb(var(--shadow-tint) / 0.34);
+  --card-shadow: 0 1px 1px rgb(var(--shadow-tint) / 0.05), 0 2px 4px -1px rgb(var(--shadow-tint) / 0.06),
+    0 8px 16px -6px rgb(var(--shadow-tint) / 0.08), 0 20px 40px -16px rgb(var(--shadow-tint) / 0.12);
+  --card-shadow-hover: 0 1px 1px rgb(var(--shadow-tint) / 0.05), 0 4px 8px -2px rgb(var(--shadow-tint) / 0.07),
+    0 16px 32px -10px rgb(var(--shadow-tint) / 0.12), 0 32px 64px -24px rgb(var(--shadow-tint) / 0.2);
   color-scheme: light;
 }
 
@@ -130,7 +137,8 @@
   --glow-a: rgb(110 231 183 / 0.14);
   --glow-b: rgb(110 231 183 / 0.06);
   --shadow-tint: 0 6 2;
-  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 24px -12px rgb(var(--shadow-tint) / 0.8);
+  --card-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 1px 2px rgb(var(--shadow-tint) / 0.5),
+    0 8px 24px -12px rgb(var(--shadow-tint) / 0.8), 0 24px 48px -20px rgb(var(--shadow-tint) / 0.6);
   --card-shadow-hover: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 0 0 1px rgb(110 231 183 / 0.25),
     0 24px 60px -24px rgb(110 231 183 / 0.3);
   color-scheme: dark;
@@ -161,6 +169,10 @@
   h2,
   h3 {
     text-wrap: balance;
+    /* Headlines sit tighter than body text. Tailwind's text-* sizes read --tw-leading first,
+       so this applies under them; an explicit leading-* class still wins. */
+    --tw-leading: 1.25;
+    line-height: 1.25;
   }
   p,
   li,
@@ -282,10 +294,16 @@
   }
   /* Transparent border so primary and secondary buttons are exactly the same height side by side. */
   .btn-primary {
-    @apply border border-transparent bg-accent text-accent-fg shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_6px_20px_-8px_var(--accent)];
+    @apply border border-transparent bg-accent text-accent-fg;
+    /* Layered, in the accent's own color: a top highlight, a tight contact shadow, a soft glow. */
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.15),
+      0 1px 2px color-mix(in oklab, var(--accent) 30%, transparent),
+      0 6px 20px -8px color-mix(in oklab, var(--accent) 80%, transparent);
   }
+  /* Hover darkens in OKLCH, so the hue stays the accent's (mixing with gray would shift it). */
   .btn-primary:hover {
-    background-color: color-mix(in oklab, var(--accent), var(--fg) 12%);
+    background-color: oklch(from var(--accent) calc(l - 0.05) c h);
   }
   .btn-secondary {
     @apply border border-line bg-elevated text-fg hover:border-subtle;

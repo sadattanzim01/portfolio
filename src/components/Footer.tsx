@@ -21,7 +21,7 @@ export function Footer() {
 
         <nav aria-label="Footer">
           <p className="label">Pages</p>
-          <ul className="mt-2 space-y-0.5 text-sm">
+          <ul className="mt-3 space-y-0.5 text-sm">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="inline-block py-1.5 text-muted transition-colors hover:text-fg">
@@ -34,7 +34,7 @@ export function Footer() {
 
         <div>
           <p className="label">Elsewhere</p>
-          <ul className="mt-2 space-y-0.5 text-sm">
+          <ul className="mt-3 space-y-0.5 text-sm">
             {socials.map((s) => (
               <li key={s.label}>
                 <ExternalLink href={s.href} className="group inline-flex items-center gap-1 py-1.5 text-muted transition-colors hover:text-fg">

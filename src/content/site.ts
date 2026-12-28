@@ -62,7 +62,7 @@ export const skills: SkillGroup[] = [
     items: ['Microsoft Azure', 'Google Cloud', 'Firebase', 'Docker', 'CI/CD', 'Vercel', 'Railway'],
   },
   {
-    label: 'Databases & Tools',
+    label: 'Databases & tools',
     items: ['PostgreSQL', 'MySQL', 'Git', 'GitHub', 'Postman', 'Linux', 'n8n'],
   },
 ];

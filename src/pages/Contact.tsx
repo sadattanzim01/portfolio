@@ -31,7 +31,7 @@ function CopyButton({ value }: { value: string }) {
       type="button"
       onClick={copy}
       aria-label={copied ? 'Copied' : `Copy ${value}`}
-      className={`relative z-10 inline-flex h-9 shrink-0 items-center gap-1.5 overflow-hidden rounded-full border px-3 text-sm font-medium transition-[border-color,color,background-color,scale] duration-200 active:scale-95 ${
+      className={`relative z-10 inline-flex h-10 shrink-0 items-center gap-1.5 overflow-hidden rounded-full border px-4 text-sm font-medium transition-[border-color,color,background-color,scale] duration-200 active:scale-95 ${
         copied ? 'border-transparent bg-accent-soft text-accent' : 'border-line text-muted hover:border-subtle hover:text-fg'
       }`}
     >

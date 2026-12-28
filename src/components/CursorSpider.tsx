@@ -91,7 +91,7 @@ function SpiderImpl() {
     let lastMove = 0;
     let placed = false;
     let opacity = 0;
-    let color = '#33f5a0';
+    let color = '#68e3a8';
     let colorKey = '';
     let frame = 0;
     let lastT = 0;

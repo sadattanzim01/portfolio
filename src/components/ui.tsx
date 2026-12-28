@@ -39,7 +39,7 @@ export function Badge({ children, tone = 'neutral', className = '' }: { children
     accent: 'border-transparent bg-accent-soft text-accent',
   };
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium backdrop-blur ${tones[tone]} ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 text-xs font-medium backdrop-blur ${tones[tone]} ${className}`}>
       {children}
     </span>
   );
@@ -77,7 +77,7 @@ export function SectionHeading({
   id?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+    <div className="flex flex-wrap items-baseline-last justify-between gap-x-8 gap-y-4">
       <div className="max-w-2xl">
         <h2 id={id} className="text-heading">
           {title}

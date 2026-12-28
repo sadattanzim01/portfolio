@@ -86,7 +86,7 @@ export default function ProjectDetail() {
         {project.award && (
           <motion.p
             variants={fadeUp}
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-sm font-medium text-accent"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1 text-sm font-medium text-accent"
           >
             <AwardIcon size={ICON.sm} /> {project.award}
           </motion.p>

@@ -13,7 +13,7 @@ export const experience: Experience[] = [
       'Lifted fully white text pixels in a synthetic patient dataset from 14.7% to 100% by regenerating 2,000 images.',
       'Fixed 12 issues across 3 attack scripts by merging copy-pasted code into shared modules, with output verified identical.',
     ],
-    tech: ['Python', 'Model Inversion Attacks', 'Synthetic Data', 'Privacy-Preserving ML', 'Federated Learning'],
+    tech: ['Python', 'Model inversion attacks', 'Synthetic data', 'Privacy-preserving ML', 'Federated learning'],
   },
   {
     company: 'Simcoe Cosmetic Clinic',

@@ -47,7 +47,7 @@ export default function Projects() {
                 aria-pressed={active}
                 aria-controls="project-grid"
                 onClick={() => setParams(f.value === 'all' ? {} : { type: f.value }, { replace: true, preventScrollReset: true })}
-                className={`relative rounded-full px-4 py-1.5 text-sm transition-colors ${
+                className={`relative whitespace-nowrap rounded-full px-3.5 py-2.5 text-sm min-[360px]:px-5 transition-colors ${
                   active ? 'text-bg' : 'text-muted hover:text-fg'
                 }`}
               >

@@ -114,13 +114,13 @@ export default function Home() {
             <motion.p variants={fadeUp} className="text-lead mt-6 max-w-xl sm:text-2xl">
               {site.headline}
             </motion.p>
-            <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-4">
+            <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-4">
               <Link to="/projects" data-magnetic className="btn btn-primary btn-lg group">
                 View projects
                 <ArrowRightIcon size={ICON.md} className="transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
               <ExternalLink href={site.resume} className="btn btn-secondary btn-lg">
-                <ResumeIcon size={ICON.md} /> Resume
+                <ResumeIcon size={ICON.md} /> View resume
               </ExternalLink>
               <a href={`mailto:${emails[0]!.address}`} className="link-underline py-2 text-sm font-medium text-muted transition-colors hover:text-fg sm:ml-2">
                 {emails[0]!.address}
@@ -138,7 +138,7 @@ export default function Home() {
               <h2 id="currently-heading" className="label">
                 Currently
               </h2>
-              <ul className="mt-4 space-y-4">
+              <ul className="mt-3 space-y-4">
                 {current.map((e) => (
                   <li key={e.company} className="flex gap-3">
                     <span className="mt-[0.55em] size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
@@ -201,7 +201,7 @@ export default function Home() {
                     <p className="font-medium transition-colors group-hover:text-accent">{e.company}</p>
                     <p className="text-sm text-muted">{e.role}</p>
                   </div>
-                  <p className="text-sm text-muted tabular-nums">{formatRange(e.start, e.end)}</p>
+                  <p className="text-sm text-muted tabular-nums sm:text-right">{formatRange(e.start, e.end)}</p>
                 </Link>
               </RevealItem>
             ))}
@@ -213,7 +213,7 @@ export default function Home() {
       <section ref={contactRef} id="contact" tabIndex={-1} className="outline-none pb-24 sm:pb-32" aria-labelledby="cta-heading">
         <Container>
           <Reveal className="theme-invert rounded-card bg-bg px-6 py-14 text-fg sm:px-14 sm:py-20">
-            <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
+            <div className="flex flex-col items-start gap-8 md:flex-row md:items-baseline-last md:justify-between">
               <div className="max-w-xl">
                 <h2 id="cta-heading" className="text-heading">
                   Hiring for software or machine learning roles? Let’s talk.

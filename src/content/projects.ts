@@ -194,7 +194,7 @@ export const projects: Project[] = [
       'Replaced the manual triage step entirely.',
       'Produces structured data usable for routing, reporting, and further automation, not just a label.',
     ],
-    tech: ['n8n', 'Claude API', 'Google Sheets API', 'Prompt Engineering', 'JSON Schema'],
+    tech: ['n8n', 'Claude API', 'Google Sheets API', 'Prompt engineering', 'JSON Schema'],
     date: '2026-05',
     links: {
       repo: 'https://github.com/sadattanzim01/ClassifyFlow',
@@ -257,7 +257,7 @@ export const projects: Project[] = [
       'The engine recommends a route for either speed or fuel efficiency, per rocket and cargo load.',
       'Provides a foundation for strategic fleet planning across the network.',
     ],
-    tech: ['Python', 'Graph Algorithms', 'Dijkstra', 'A*', 'Simulation'],
+    tech: ['Python', 'Graph algorithms', 'Dijkstra', 'A*', 'Simulation'],
     date: '2026-03',
     links: {
       repo: 'https://github.com/sadattanzim01/Intersteller-Highway-V2',
