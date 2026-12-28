@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { applyMeta, getMeta, NOT_FOUND_META } from '../lib/meta';
 import { pageEnter, pageExit } from '../lib/motion';
 import { Cursor } from './Cursor';
+import { CursorSpider } from './CursorSpider';
 import { Footer } from './Footer';
 import { Header } from './Header';
 
@@ -38,6 +39,7 @@ export function Layout() {
   return (
     <MotionConfig reducedMotion="user">
       <Cursor />
+      <CursorSpider />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-fg focus:px-3 focus:py-2 focus:text-bg"

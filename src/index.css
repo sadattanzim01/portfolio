@@ -619,3 +619,20 @@ html {
   -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 1.000) 45.0%, rgb(0 0 0 / 0.738) 55.5%, rgb(0 0 0 / 0.541) 63.7%, rgb(0 0 0 / 0.382) 70.8%, rgb(0 0 0 / 0.278) 76.1%, rgb(0 0 0 / 0.194) 80.8%, rgb(0 0 0 / 0.126) 85.2%, rgb(0 0 0 / 0.075) 89.1%, rgb(0 0 0 / 0.042) 92.4%, rgb(0 0 0 / 0.021) 95.0%, rgb(0 0 0 / 0.008) 97.4%, rgb(0 0 0 / 0.002) 99.0%, rgb(0 0 0 / 0.000) 100.0%);
   mask-image: linear-gradient(to bottom, rgb(0 0 0 / 1.000) 45.0%, rgb(0 0 0 / 0.738) 55.5%, rgb(0 0 0 / 0.541) 63.7%, rgb(0 0 0 / 0.382) 70.8%, rgb(0 0 0 / 0.278) 76.1%, rgb(0 0 0 / 0.194) 80.8%, rgb(0 0 0 / 0.126) 85.2%, rgb(0 0 0 / 0.075) 89.1%, rgb(0 0 0 / 0.042) 92.4%, rgb(0 0 0 / 0.021) 95.0%, rgb(0 0 0 / 0.008) 97.4%, rgb(0 0 0 / 0.002) 99.0%, rgb(0 0 0 / 0.000) 100.0%);
 }
+
+/* Cursor spider (CursorSpider.tsx): its canvas sits just under the cursor dot, and while
+   the spider is out (plain cursor mode) the trailing ring steps aside. */
+.cursor-spider-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99;
+  pointer-events: none;
+}
+.cursor-ring-wrap {
+  transition: opacity 200ms ease;
+}
+.cursor-root.cursor-spider[data-mode="default"] .cursor-ring-wrap {
+  opacity: 0;
+}
