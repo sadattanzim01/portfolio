@@ -208,7 +208,7 @@ Control it from markup:
 
 Priority when nested: `view` > `card` > interactive > text.
 
-**Cursor spider** (`src/components/CursorSpider.tsx`, mounted after `<Cursor />` in `Layout`): a tiny aurora-green spider whose eight jointed legs plant on an invisible lattice and step as the pointer moves. It only shows in the plain cursor mode; there the trailing ring is hidden (`.cursor-spider` rule in `src/index.css`). Over links, cards and text the legs tuck away and the normal ring returns. It has the same on/off conditions as the cursor, and its canvas loop runs only while the pointer moves or a leg is stepping. To revert, remove `<CursorSpider />` from `Layout.tsx`, or `git revert` its commit.
+**Cursor spider** (`src/components/CursorSpider.tsx`, mounted after `<Cursor />` in `Layout`): a tiny aurora-green spider that walks after the cursor dot (it trails slightly, `FOLLOW_MS`; steps take `STEP_MS`). Its eight jointed legs plant on an invisible lattice. It only shows in the plain cursor mode; there the trailing ring is hidden (`.cursor-spider` rule in `src/index.css`). Over links, cards and text the legs tuck away and the normal ring returns. It has the same on/off conditions as the cursor, and its canvas loop runs only while the pointer moves or a leg is stepping. To revert, remove `<CursorSpider />` from `Layout.tsx`, or `git revert` its commit.
 
 ## Commands
 

@@ -23,7 +23,12 @@ const L2 = 9;
 const REST_REACH = 12.5;
 /** A foot steps once it's this far from where it wants to be. */
 const STEP_AT = 7;
-const STEP_MS = 85;
+/** How long one step takes. Longer = a calmer, more deliberate walk. */
+const STEP_MS = 150;
+/** The body trails the cursor dot with this time constant (ms), so it walks rather than jumps. */
+const FOLLOW_MS = 110;
+/** How quickly it turns toward the direction of travel (0–1 per frame at 60fps). */
+const TURN = 0.12;
 /** The invisible lattice the feet plant on, like pads on a circuit board. */
 const PAD = 7;
 /** Leg angles from the heading (radians): four per side, front to back. */
@@ -79,6 +84,7 @@ function SpiderImpl() {
     size();
 
     const body = { x: -100, y: -100 };
+    const pointer = { x: -100, y: -100 };
     let heading = -Math.PI / 2; // facing up until the pointer moves
     let velX = 0;
     let velY = 0;
@@ -145,6 +151,20 @@ function SpiderImpl() {
 
       opacity += (wanted() - opacity) * Math.min(1, dt / 90);
       refreshColor();
+
+      // The body walks after the cursor dot instead of being locked to it.
+      const k = 1 - Math.exp(-dt / FOLLOW_MS);
+      const mx = (pointer.x - body.x) * k;
+      const my = (pointer.y - body.y) * k;
+      body.x += mx;
+      body.y += my;
+      if (Math.hypot(mx, my) > 0.05) {
+        const target = Math.atan2(my, mx);
+        const diff = Math.atan2(Math.sin(target - heading), Math.cos(target - heading));
+        heading += diff * Math.min(1, TURN * (dt / 16));
+        velX = velX * 0.6 + mx * 0.4;
+        velY = velY * 0.6 + my * 0.4;
+      }
 
       // Feet step in alternating groups (like a real spider's gait), one group at a time.
       const stepping = legs.some((l) => l.stepStart);
@@ -226,6 +246,10 @@ function SpiderImpl() {
           ctx.lineTo(fx, fy);
         }
         ctx.stroke();
+        // Body: a small accent core, now that it trails the cursor dot.
+        ctx.beginPath();
+        ctx.arc(body.x, body.y, 2.2 * tuck, 0, Math.PI * 2);
+        ctx.fill();
         // Feet: tiny solder points.
         ctx.beginPath();
         for (const leg of legs) {
@@ -237,7 +261,7 @@ function SpiderImpl() {
         ctx.fill();
       }
 
-      const moving = now - lastMove < 260;
+      const moving = now - lastMove < 260 || Math.hypot(pointer.x - body.x, pointer.y - body.y) > 0.3;
       const settling = legs.some((l) => l.stepStart) || Math.abs(opacity - wanted()) > 0.01;
       if (moving || settling) frame = requestAnimationFrame(tick);
       else lastT = 0;
@@ -249,22 +273,15 @@ function SpiderImpl() {
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      const dx = e.clientX - body.x;
-      const dy = e.clientY - body.y;
-      body.x = e.clientX;
-      body.y = e.clientY;
-      if (!placed) {
+      const jump = Math.hypot(e.clientX - pointer.x, e.clientY - pointer.y);
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      // First move, or a big jump (e.g. coming back into the window): appear in place.
+      if (!placed || jump > 240) {
         placed = true;
+        body.x = pointer.x;
+        body.y = pointer.y;
         plantAll();
-      } else if (Math.hypot(dx, dy) > 0.5) {
-        const target = Math.atan2(dy, dx);
-        // Turn smoothly toward the direction of travel.
-        const diff = Math.atan2(Math.sin(target - heading), Math.cos(target - heading));
-        heading += diff * 0.25;
-        velX = velX * 0.6 + dx * 0.4 * 0.06;
-        velY = velY * 0.6 + dy * 0.4 * 0.06;
-        // A big jump (e.g. after leaving the window): re-plant instead of sprinting.
-        if (Math.hypot(dx, dy) > 120) plantAll();
       }
       lastMove = performance.now();
       wake();
