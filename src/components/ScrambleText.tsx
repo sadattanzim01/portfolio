@@ -14,10 +14,10 @@ import { useReducedMotion } from 'motion/react';
 
 const GLYPHS = '01<>/\\{}[]=+*#_;:';
 /** When the first letter starts resolving, and the gap between letters (ms). */
-const LEAD_MS = 220;
-const PER_LETTER_MS = 45;
+const LEAD_MS = 350;
+const PER_LETTER_MS = 90;
 /** How often a scrambling letter swaps glyphs (ms). */
-const FLICKER_MS = 55;
+const FLICKER_MS = 85;
 
 export function ScrambleText({ text, start, delay = 0 }: { text: string; start: boolean; delay?: number }) {
   const reduce = useReducedMotion();
@@ -38,7 +38,7 @@ export function ScrambleText({ text, start, delay = 0 }: { text: string; start: 
       running.current = true;
       const chars = [...text];
       // Letters resolve left to right with a little jitter, so it doesn't look mechanical.
-      const resolveAt = chars.map((_, i) => wait + LEAD_MS + i * PER_LETTER_MS + Math.random() * 60);
+      const resolveAt = chars.map((_, i) => wait + LEAD_MS + i * PER_LETTER_MS + Math.random() * 90);
       const lastSwap = chars.map(() => -Infinity);
       const t0 = performance.now();
 
