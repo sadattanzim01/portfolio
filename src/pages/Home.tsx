@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { motion } from 'motion/react';
 import { site } from '../content/site';
@@ -15,7 +16,34 @@ import { ease, fadeUp, stagger } from '../lib/motion';
 import { HOME_SECTIONS } from '../lib/nav';
 import { useSection } from '../lib/sections';
 
+/** The hero intro (photo reveal → slide aside → text in) plays once per page load. */
+let introPlayed = false;
+/** The photo only shows in dark mode from lg up, so the intro only plays there. */
+function canPlayIntro() {
+  return (
+    !introPlayed &&
+    document.documentElement.classList.contains('dark') &&
+    window.matchMedia('(min-width: 64rem)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 export default function Home() {
+  const [intro] = useState(canPlayIntro);
+  // 'wait' holds the photo animation until the image has loaded; if that takes too long
+  // the intro is skipped, so the photo never pops into the middle over visible text.
+  const [photo, setPhoto] = useState<'wait' | 'play' | 'skip'>(intro ? 'wait' : 'skip');
+  const photoRef = useRef<HTMLImageElement>(null);
+  const photoReady = () => setPhoto((s) => (s === 'wait' ? 'play' : s));
+  useEffect(() => {
+    introPlayed = true;
+    if (!intro) return;
+    if (photoRef.current?.complete) photoReady();
+    const timer = window.setTimeout(() => setPhoto((s) => (s === 'wait' ? 'skip' : s)), 600);
+    return () => window.clearTimeout(timer);
+  }, [intro]);
+  // Intro classes for the photo and the text (see .hero-photo-intro / .hero-text-intro in index.css).
+  const introClass = (name: string) => (photo === 'skip' ? '' : `${name} ${photo === 'wait' ? 'is-waiting' : ''}`);
   const current = experience.filter((e) => e.end === 'present');
   const [lead, ...rest] = featuredProjects;
   const introRef = useSection<HTMLElement>('Intro');
@@ -27,20 +55,27 @@ export default function Home() {
     <>
       {/* Hero */}
       <section ref={introRef} id="about" tabIndex={-1} className="relative overflow-hidden outline-none">
-        <div className="hero-photo pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] dark:lg:block" aria-hidden="true">
-          <img
-            src={site.heroImage.src}
-            srcSet={`${site.heroImage.small} 600w, ${site.heroImage.src} ${site.heroImage.width}w`}
-            sizes="58vw"
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            className="size-full object-cover object-[60%_40%]"
-          />
+        <div
+          className={`hero-photo pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] dark:lg:block ${introClass('hero-photo-intro')}`}
+          aria-hidden="true"
+        >
+          <div className={`size-full overflow-hidden ${photo !== 'skip' ? 'photo-reveal' : ''}`}>
+            <img
+              ref={photoRef}
+              onLoad={photoReady}
+              src={site.heroImage.src}
+              srcSet={`${site.heroImage.small} 600w, ${site.heroImage.src} ${site.heroImage.width}w`}
+              sizes="58vw"
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              className="size-full object-cover object-[60%_40%]"
+            />
+          </div>
         </div>
         <div className="bg-glow pointer-events-none absolute -top-56 left-1/2 h-[640px] w-[1100px] -translate-x-1/2" aria-hidden="true" />
         <Container className="relative flex flex-col justify-center pb-24 pt-16 sm:pb-32 sm:pt-24 dark:lg:min-h-[min(820px,calc(100svh-4rem))] lg:pb-24">
-          <motion.div initial="hidden" animate="show" variants={stagger(0.05)} className="lg:max-w-[58%]">
+          <motion.div initial="hidden" animate="show" variants={stagger(0.05)} className={`lg:max-w-[58%] ${introClass('hero-text-intro')}`}>
             <motion.p variants={fadeUp} className="label">
               {site.role} · {site.location}
             </motion.p>

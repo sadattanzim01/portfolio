@@ -17,7 +17,7 @@ export interface PageMeta {
   /** Root-relative path to a 1200×630 PNG/JPG. */
   image: string;
   /** The page's LCP image, preloaded from the static HTML. */
-  preloadImage?: { href: string; srcSet?: string; sizes?: string };
+  preloadImage?: { href: string; srcSet?: string; sizes?: string; media?: string };
   noindex?: boolean;
   jsonLd?: object;
 }
@@ -81,10 +81,18 @@ export function getMeta(pathname: string): PageMeta | null {
       image: DEFAULT_OG_IMAGE,
       jsonLd: path === '/' ? personJsonLd : undefined,
       // The first card's image is the Projects page's largest paint.
+      // Home: the hero photo (shown from lg up), so its intro can start right away.
       preloadImage:
         path === '/projects' && newestProject
           ? { href: newestProject.image.src, srcSet: srcSetOf(newestProject.image), sizes: CARD_SIZES }
-          : undefined,
+          : path === '/'
+            ? {
+                href: site.heroImage.src,
+                srcSet: `${site.heroImage.small} 600w, ${site.heroImage.src} ${site.heroImage.width}w`,
+                sizes: '58vw',
+                media: '(min-width: 64rem)',
+              }
+            : undefined,
     };
   }
   const slug = path.match(/^\/projects\/([^/]+)$/)?.[1];
@@ -138,9 +146,10 @@ export function renderHead(meta: PageMeta): string {
     `<meta name="twitter:image:alt" content="${escape(meta.title)}" />`,
   ];
   if (meta.preloadImage) {
-    const { href, srcSet, sizes } = meta.preloadImage;
+    const { href, srcSet, sizes, media } = meta.preloadImage;
     const responsive = srcSet ? ` imagesrcset="${srcSet}" imagesizes="${sizes}"` : '';
-    tags.push(`<link rel="preload" as="image" href="${href}"${responsive} fetchpriority="high" />`);
+    const mediaAttr = media ? ` media="${media}"` : '';
+    tags.push(`<link rel="preload" as="image" href="${href}"${responsive}${mediaAttr} fetchpriority="high" />`);
   }
   if (meta.jsonLd) tags.push(`<script type="application/ld+json">${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>`);
   return tags.join('\n    ');
