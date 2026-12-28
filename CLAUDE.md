@@ -111,7 +111,7 @@ Roles with `end: 'present'` also appear in the "Currently" card on the home page
 
 ### Other edits
 
-- **Hero photo:** `site.heroImage` (`public/images/hero.webp` + `hero-600.webp`, cropped from `assets/hero-source.jpg` with `cwebp -crop 200 0 952 863`). Dark mode and ≥1024px only: its black studio background turns into a block on the light theme, and it's too faint behind text on phones. Its fade is `.hero-photo` in `src/index.css`.
+- **Hero photo:** one per theme in `site.heroImage` (`public/images/hero.webp` dark, `hero-light.webp` light, each with a `-600` version, cropped from `assets/hero-source.jpg` / `assets/hero-light-source.jpg` with `cwebp -crop 200 0 952 863`). Only the current theme's photo is loaded eagerly. Shown from 1024px up; on phones it's too faint behind the text. Its fade is `.hero-photo` in `src/index.css`.
 - **Resume:** replace `public/resume.pdf` (keep the filename, or update `site.resume`).
 - **Headline / bio / skills:** `src/content/site.ts`. Current roles in the hero come from experience entries with `end: 'present'`.
 - **Accent color:** `--accent` (and `--accent-soft`) in both palette blocks in `src/index.css`. Use a darker shade in the light palette so it keeps contrast.
@@ -175,7 +175,7 @@ Add `theme-invert` (with `bg-bg text-fg`) to any element to render it in the opp
 ## Motion
 
 - **Route transitions** (`Layout.tsx`, timings in `lib/motion.ts`): the old page fades out in 150ms, the new one fades and slides in over 300ms. The first load skips the page fade so content paints immediately. Keep the total under 500ms.
-- **Home intro** (first load only, dark mode, ≥1024px, motion allowed): the hero photo opens in the middle with `.photo-reveal`, slides to the right (`.hero-photo-intro`), then the text fades up (`.hero-text-intro`), ≈1.6s in all. It waits for the photo to load and is skipped if that takes over 0.6s. It's the one deliberate exception to "content paints immediately". Logic is at the top of `Home.tsx`, keyframes in `src/index.css`.
+- **Home intro** (first load only, ≥1024px, motion allowed): the hero photo opens in the middle with `.photo-reveal`, slides to the right (`.hero-photo-intro`), then the text fades up (`.hero-text-intro`), ≈1.6s in all. It waits for the photo to load and is skipped if that takes over 0.6s. It's the one deliberate exception to "content paints immediately". Logic is at the top of `Home.tsx`, keyframes in `src/index.css`.
 - **`.photo-reveal`:** reusable inside-out image entrance (scale 0.94→1, clip opening from the centre, fade, 750ms). Put it on an `overflow-hidden` wrapper around an `<img>`. It's off with reduced motion.
 - **Scroll reveals:** wrap blocks in `<Reveal>` or `<RevealGroup>` + `<RevealItem>`. They fire once, slightly before the element is fully visible.
 - **Header** (`Header.tsx`): fixed, with a spacer so shrinking (64 → 52px) never shifts content. When compact, it shows a scroll progress line and the active section label.

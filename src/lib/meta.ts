@@ -17,10 +17,12 @@ export interface PageMeta {
   /** Root-relative path to a 1200×630 PNG/JPG. */
   image: string;
   /** The page's LCP image, preloaded from the static HTML. */
-  preloadImage?: { href: string; srcSet?: string; sizes?: string; media?: string };
+  preloadImage?: PreloadImage | PreloadImage[];
   noindex?: boolean;
   jsonLd?: object;
 }
+
+type PreloadImage = { href: string; srcSet?: string; sizes?: string; media?: string };
 
 export const DEFAULT_OG_IMAGE = '/og/default.png';
 
@@ -81,17 +83,18 @@ export function getMeta(pathname: string): PageMeta | null {
       image: DEFAULT_OG_IMAGE,
       jsonLd: path === '/' ? personJsonLd : undefined,
       // The first card's image is the Projects page's largest paint.
-      // Home: the hero photo (shown from lg up), so its intro can start right away.
+      // Home: the hero photo for the likely theme (shown from lg up), so its intro can start right away.
       preloadImage:
         path === '/projects' && newestProject
           ? { href: newestProject.image.src, srcSet: srcSetOf(newestProject.image), sizes: CARD_SIZES }
           : path === '/'
-            ? {
-                href: site.heroImage.src,
-                srcSet: `${site.heroImage.small} 600w, ${site.heroImage.src} ${site.heroImage.width}w`,
+            ? (['dark', 'light'] as const).map((theme) => ({
+                href: site.heroImage[theme].src,
+                srcSet: `${site.heroImage[theme].small} 600w, ${site.heroImage[theme].src} ${site.heroImage.width}w`,
                 sizes: '58vw',
-                media: '(min-width: 64rem)',
-              }
+                // The theme follows the system unless the visitor picked one, so this is the likely photo.
+                media: `(min-width: 64rem) and (prefers-color-scheme: ${theme})`,
+              }))
             : undefined,
     };
   }
@@ -145,8 +148,7 @@ export function renderHead(meta: PageMeta): string {
     `<meta name="twitter:image" content="${image}" />`,
     `<meta name="twitter:image:alt" content="${escape(meta.title)}" />`,
   ];
-  if (meta.preloadImage) {
-    const { href, srcSet, sizes, media } = meta.preloadImage;
+  for (const { href, srcSet, sizes, media } of [meta.preloadImage ?? []].flat()) {
     const responsive = srcSet ? ` imagesrcset="${srcSet}" imagesizes="${sizes}"` : '';
     const mediaAttr = media ? ` media="${media}"` : '';
     tags.push(`<link rel="preload" as="image" href="${href}"${responsive}${mediaAttr} fetchpriority="high" />`);
