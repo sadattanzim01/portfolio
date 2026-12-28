@@ -103,6 +103,7 @@ export function ProjectCard({
           fetchPriority={priority === 'high' ? 'high' : 'auto'}
           decoding="async"
           className={feature ? 'aspect-[16/9] lg:aspect-auto lg:h-full' : 'aspect-[16/9]'}
+          parallax
         />
         {project.status === 'in-progress' && <InProgressBadge className="absolute left-3 top-3" />}
       </div>

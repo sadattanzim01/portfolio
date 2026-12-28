@@ -2,7 +2,8 @@
  * Design-system primitives. Pages compose these instead of re-styling the same things.
  * See "Design system" in CLAUDE.md for the rules (type scale, radii, icon sizes, one primary CTA).
  */
-import { useCallback, useState, type ComponentProps, type ReactNode } from 'react';
+import { useCallback, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Link } from 'react-router';
 import { ExternalLink } from './ExternalLink';
 import { ArrowRightIcon, ArrowUpRightIcon } from './icons';
@@ -95,22 +96,36 @@ export function SectionHeading({
 export function ProjectImage({
   className = '',
   imgClassName = '',
+  parallax = false,
   ...img
-}: ComponentProps<'img'> & { imgClassName?: string }) {
+}: ComponentProps<'img'> & { imgClassName?: string; parallax?: boolean }) {
   const [loaded, setLoaded] = useState(false);
+  // Parallax: the image is drawn 10% larger and drifts ±4% inside its frame while the frame
+  // crosses the viewport, so it never shows an edge. Off with reduced motion.
+  const frame = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: frame, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['-4%', '4%']);
+  const drift = parallax && !reduce ? { y, scale: 1.1 } : undefined;
   // Cached images can finish before React attaches onLoad, so check on mount too.
   const ref = useCallback((node: HTMLImageElement | null) => {
     if (node?.complete && node.naturalWidth > 0) setLoaded(true);
   }, []);
 
   return (
-    <div className={`relative overflow-hidden ${loaded ? 'bg-surface' : 'img-loading'} ${className}`} aria-busy={!loaded || undefined}>
-      <img
-        ref={ref}
-        {...img}
-        onLoad={() => setLoaded(true)}
-        className={`size-full object-cover transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'} ${imgClassName}`}
-      />
+    <div
+      ref={frame}
+      className={`relative overflow-hidden ${loaded ? 'bg-surface' : 'img-loading'} ${className}`}
+      aria-busy={!loaded || undefined}
+    >
+      <motion.div className="size-full" style={drift}>
+        <img
+          ref={ref}
+          {...img}
+          onLoad={() => setLoaded(true)}
+          className={`size-full object-cover transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'} ${imgClassName}`}
+        />
+      </motion.div>
     </div>
   );
 }

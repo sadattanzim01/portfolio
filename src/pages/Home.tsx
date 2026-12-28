@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { site } from '../content/site';
 import { emails } from '../content/socials';
 import { Container } from '../components/Container';
@@ -55,42 +55,54 @@ export default function Home() {
   const experienceRef = useSection<HTMLElement>('Experience');
   const contactRef = useSection<HTMLElement>('Contact');
 
+  // Hero parallax while it scrolls away: the photo lags behind (drifts down), the glow lags
+  // more, and the text moves slightly ahead. Layers move at different speeds, so it reads as depth.
+  const reduce = useReducedMotion();
+  const { scrollYProgress: heroOut } = useScroll({ target: introRef, offset: ['start start', 'end start'] });
+  const photoY = useTransform(heroOut, [0, 1], ['0%', '30%']);
+  const glowY = useTransform(heroOut, [0, 1], [0, 220]);
+  const textY = useTransform(heroOut, [0, 1], [0, -70]);
+  const depth = <T,>(value: T) => (reduce ? undefined : { y: value });
+
   return (
     <>
       {/* Hero */}
       <section ref={introRef} id="about" tabIndex={-1} className="relative overflow-hidden outline-none">
-        <div
-          className={`hero-photo pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] lg:block ${introClass('hero-photo-intro')}`}
-          aria-hidden="true"
-        >
-          <div className={`size-full overflow-hidden ${photo !== 'skip' ? 'photo-reveal' : ''}`}>
-            {(['dark', 'light'] as const).map((theme, i) => {
-              const isCurrent = (theme === 'dark') === startDark;
-              const img = site.heroImage[theme];
-              return (
-                <img
-                  key={theme}
-                  ref={(el) => {
-                    photoRefs.current[i] = el;
-                  }}
-                  onLoad={(e) => onPhotoLoad(e.currentTarget)}
-                  src={img.src}
-                  srcSet={`${img.small} 600w, ${img.src} ${site.heroImage.width}w`}
-                  sizes="58vw"
-                  alt=""
-                  loading={isCurrent ? 'eager' : 'lazy'}
-                  fetchPriority={isCurrent ? 'high' : 'auto'}
-                  decoding="async"
-                  className={`size-full object-cover object-[60%_40%] ${theme === 'dark' ? 'hidden dark:block' : 'dark:hidden'}`}
-                />
-              );
-            })}
+        <motion.div className="pointer-events-none absolute inset-0" style={depth(photoY)} aria-hidden="true">
+          <div className={`hero-photo absolute inset-y-0 right-0 hidden w-[58%] lg:block ${introClass('hero-photo-intro')}`}>
+            <div className={`size-full overflow-hidden ${photo !== 'skip' ? 'photo-reveal' : ''}`}>
+              {(['dark', 'light'] as const).map((theme, i) => {
+                const isCurrent = (theme === 'dark') === startDark;
+                const img = site.heroImage[theme];
+                return (
+                  <img
+                    key={theme}
+                    ref={(el) => {
+                      photoRefs.current[i] = el;
+                    }}
+                    onLoad={(e) => onPhotoLoad(e.currentTarget)}
+                    src={img.src}
+                    srcSet={`${img.small} 600w, ${img.src} ${site.heroImage.width}w`}
+                    sizes="58vw"
+                    alt=""
+                    loading={isCurrent ? 'eager' : 'lazy'}
+                    fetchPriority={isCurrent ? 'high' : 'auto'}
+                    decoding="async"
+                    className={`size-full object-cover object-[60%_40%] ${theme === 'dark' ? 'hidden dark:block' : 'dark:hidden'}`}
+                  />
+                );
+              })}
+            </div>
           </div>
-        </div>
+        </motion.div>
         {photo !== 'skip' && <WarpGrid play={photo === 'play'} />}
-        <div className="bg-glow pointer-events-none absolute -top-56 left-1/2 h-[640px] w-[1100px] -translate-x-1/2" aria-hidden="true" />
+        <motion.div
+          className="bg-glow pointer-events-none absolute -top-56 left-1/2 h-[640px] w-[1100px] -translate-x-1/2"
+          style={depth(glowY)}
+          aria-hidden="true"
+        />
         <Container className="relative flex flex-col justify-center pb-24 pt-16 sm:pb-32 sm:pt-24 lg:min-h-[min(820px,calc(100svh-4rem))] lg:pb-24">
-          <motion.div initial="hidden" animate="show" variants={stagger(0.05)} className={`lg:max-w-[58%] ${introClass('hero-text-intro')}`}>
+          <motion.div initial="hidden" animate="show" variants={stagger(0.05)} style={depth(textY)} className={`lg:max-w-[58%] ${introClass('hero-text-intro')}`}>
             <motion.p variants={fadeUp} className="label">
               {site.role} · {site.location}
             </motion.p>

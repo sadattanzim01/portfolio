@@ -132,6 +132,7 @@ export default function ProjectDetail() {
           decoding="async"
           fetchPriority="high"
           className="aspect-[16/9] w-full"
+          parallax
         />
       </motion.figure>
 

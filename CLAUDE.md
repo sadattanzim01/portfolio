@@ -142,7 +142,7 @@ Primitives live in `src/components/ui.tsx` (`Badge`, `TextLink`, `SectionHeading
 - **Fade overlapping things as a group:** swap whole sets (e.g. the Projects grid on filter change), not individual overlapping items; `AnimatePresence mode="wait"` for swaps.
 - **Viewport height:** use `svh` (not `vh`/`dvh`) for anything full-screen, so mobile browser bars don't make it jump.
 - **Copy:** calls to action are direct and time-bound ("Contact me today"), without promising anything that isn't true.
-- **Motion = feedback:** hover nudges on arrows, press scale on buttons, "Copied" confirmation, filter re-layout, image fade-in. No looping or decorative animation.
+- **Motion = feedback:** (plus the home intro and parallax, which Sadat asked for) hover nudges on arrows, press scale on buttons, "Copied" confirmation, filter re-layout, image fade-in. No looping or decorative animation.
 
 ## Theming
 
@@ -177,6 +177,7 @@ Add `theme-invert` (with `bg-bg text-fg`) to any element to render it in the opp
 - **Route transitions** (`Layout.tsx`, timings in `lib/motion.ts`): the old page fades out in 150ms, the new one fades and slides in over 300ms. The first load skips the page fade so content paints immediately. Keep the total under 500ms.
 - **Home intro** (first load only, ≥1024px, motion allowed): the hero photo opens full-bleed across the hero with `.photo-reveal` while `WarpGrid.tsx` draws an accent grid that bulges and ripples out from it. The photo then shrinks into the right 58% (`.hero-photo-intro`) while the grid pinches in and fades, and the text fades up (`.hero-text-intro`). About 1.9s in all, 60fps at 4× CPU throttle. It waits for the photo to load and is skipped if that takes over 0.6s. It's the one deliberate exception to "content paints immediately". Logic is at the top of `Home.tsx`; the timeline is in the comment above `.hero-photo-intro` in `src/index.css`, and `WarpGrid.tsx` mirrors it.
 - **`.photo-reveal`:** reusable inside-out image entrance (scale 0.94→1, clip opening from the centre, fade, 750ms). Put it on an `overflow-hidden` wrapper around an `<img>`. It's off with reduced motion.
+- **Parallax** (scroll-linked, off with reduced motion): as the home hero scrolls away, the photo drifts down 30% of the hero height, the glow 220px, and the text moves 70px up (`Home.tsx`). `<ProjectImage parallax>` draws the image 10% larger and shifts it ±4% inside its frame as the frame crosses the viewport. It's used on project cards and the project-page hero. Keep it subtle; don't add it to text blocks or UI.
 - **Scroll reveals:** wrap blocks in `<Reveal>` or `<RevealGroup>` + `<RevealItem>`. They fire once, slightly before the element is fully visible.
 - **Header** (`Header.tsx`): fixed, with a spacer so shrinking (64 → 52px) never shifts content. When compact, it shows a scroll progress line and the active section label.
 - **Active section:** register a section with `const ref = useSection('Label')` from `lib/sections.ts` and attach `ref` to its element. The header shows the label of the section under it. Registered today: Home (Intro, Selected work, Experience, Contact), About, each Experience role, and project detail pages.
