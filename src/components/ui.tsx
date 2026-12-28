@@ -35,7 +35,7 @@ export function Highlight({ text }: { text: string }) {
 /** Small status marker. Use only for information a reader needs (state, event, context), never decoration. */
 export function Badge({ children, tone = 'neutral', className = '' }: { children: ReactNode; tone?: 'neutral' | 'accent'; className?: string }) {
   const tones = {
-    neutral: 'border-line bg-bg/90 text-fg',
+    neutral: 'border-overlay-line bg-overlay/90 text-fg', // floats over images, so it's a pop-up layer
     accent: 'border-transparent bg-accent-soft text-accent',
   };
   return (

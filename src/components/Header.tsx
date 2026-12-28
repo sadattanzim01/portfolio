@@ -45,7 +45,11 @@ export function Header() {
       <div className="h-16" aria-hidden="true" />
       <header
         className={`fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300 ${
-          scrolled || open ? 'border-line bg-bg/80 backdrop-blur-xl' : 'border-transparent'
+          open
+            ? 'border-overlay-line bg-overlay/95 shadow-card backdrop-blur-xl' // the mobile menu is a pop-up: lightest layer
+            : scrolled
+              ? 'border-line bg-bg/80 backdrop-blur-xl'
+              : 'border-transparent'
         }`}
       >
       <div

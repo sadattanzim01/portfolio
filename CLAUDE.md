@@ -126,6 +126,7 @@ Primitives live in `src/components/ui.tsx` (`Badge`, `TextLink`, `SectionHeading
 - **Buttons:** `.btn` plus `.btn-primary` (accent; one main action per view) or `.btn-secondary`. Add `.btn-lg` for hero and section CTAs. Icon-side padding is trimmed automatically, and buttons scale down slightly on press.
 - **Icons:** one set (`components/icons.tsx`). Sizes are `ICON.sm` 14 (inline with small text), `ICON.md` 16 (buttons, body), `ICON.lg` 18 (standalone controls). → means an internal page, ↗ means an external site.
 - **Radii:** `rounded-card` 20px (cards, panels, images), `rounded-control` 12px, `rounded-chip` 6px (tags). When nesting, **inner radius = outer radius − padding**. Example: an image in a card with 12px padding gets 8px.
+- **Elevation = lightness (dark palettes):** things in front are lighter. The order is `bg` (page, darkest) < `surface` (insets: tags, filter track) < `elevated` (cards) < `overlay` (pop-ups: the open mobile menu, badges floating on images; lightest, with `border-overlay-line`). In dark mode, `.btn-secondary` is a 7% `fg` tint, so it's always one step lighter than what it sits on. Use `bg-overlay` for any new menu, popover, toast or tooltip.
 - **Surfaces:** `.card` (border, elevated background, palette shadow). Hover feedback: green accent border, a 4px lift, and `shadow-card-hover`.
 - **Badges:** only for information a reader needs: In progress, Hackathon (plus event), or `context` such as Capstone. Nothing is labelled "Personal".
 - **Headlines:** specific, not generic ("AI agents, LLM pipelines, and full-stack apps", not "Things I've built"). Don't add a label above a page title that repeats the nav.
@@ -151,7 +152,7 @@ Dark-first with a light toggle (circular reveal via the View Transitions API, sa
 - **Paper** (light mode): warm paper, deep emerald, cards that lift on soft shadows, and a warm sunrise glow behind the hero.
 - **Forest**: deep green ink, used for the `theme-invert` bands in light mode. In dark mode those bands use Paper.
 
-Cards use `.card` / `shadow-card` and `hover:shadow-card-hover`, and the hero glow uses `.bg-glow`; all follow the palette. Colors are CSS variables (`bg`, `surface`, `elevated`, `fg`, `muted`, `subtle`, `line`, `accent`), exposed as Tailwind utilities (`bg-bg`, `text-muted`, `border-line`, ...). Always use these tokens, never raw colors, so both themes work.
+Cards use `.card` / `shadow-card` and `hover:shadow-card-hover`, and the hero glow uses `.bg-glow`; all follow the palette. Colors are CSS variables (`bg`, `surface`, `elevated`, `overlay`, `overlay-line`, `fg`, `muted`, `subtle`, `line`, `accent`), exposed as Tailwind utilities (`bg-bg`, `text-muted`, `border-line`, ...). Always use these tokens, never raw colors, so both themes work.
 
 Add `theme-invert` (with `bg-bg text-fg`) to any element to render it in the opposite palette. This creates the contrast bands on the home page. Don't use Tailwind's `invert` class for this; it's a CSS filter.
 

@@ -26,6 +26,8 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-elevated: var(--elevated);
+  --color-overlay: var(--overlay);
+  --color-overlay-line: var(--overlay-line);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
@@ -41,6 +43,8 @@
   --bg: #f7f4ee;
   --surface: #f0ebe3;
   --elevated: #fffdf8;
+  --overlay: #ffffff;
+  --overlay-line: #e3ddd2;
   --fg: #1b1917;
   --muted: #44403b;
   --subtle: #5d5951;
@@ -57,15 +61,18 @@
   color-scheme: light;
 }
 
-/* Night: the page in dark mode. */
+/* Night: the page in dark mode. Elevation gets lighter toward the viewer, in clear steps on
+   one hue (OKLCH 170°): bg (L 0.135) < surface insets (0.175) < cards (0.225) < pop-ups (0.28). */
 .dark {
   --bg: #070909;
-  --surface: #0f1110;
-  --elevated: #151817;
+  --surface: #0e1210;
+  --elevated: #191d1b;
+  --overlay: #262a28;
+  --overlay-line: #3c413f;
   --fg: #f2f5f4;
   --muted: #b6bdba;
   --subtle: #949a98;
-  --line: #242827;
+  --line: #2b2f2d;
   --accent: #34d399;
   --accent-fg: #022c22;
   --accent-soft: rgb(52 211 153 / 0.12);
@@ -84,6 +91,8 @@
   --bg: #0f1f19;
   --surface: #132821;
   --elevated: #173028;
+  --overlay: #1e3a31;
+  --overlay-line: #2f5547;
   --fg: #ebfdf6;
   --muted: #bed8ce;
   --subtle: #9abcaf;
@@ -254,6 +263,12 @@
   }
   .btn-secondary {
     @apply border border-line bg-elevated text-fg hover:border-subtle;
+  }
+  /* On dark palettes a secondary button is a light tint of whatever it sits on, so it always
+     reads one step lighter (in front): on the page, on a card, or in the mobile menu. */
+  .dark .btn-secondary,
+  :root:not(.dark) .theme-invert .btn-secondary {
+    background-color: color-mix(in oklab, var(--fg) 7%, transparent);
   }
 
   /* ---- Surfaces ---- */
