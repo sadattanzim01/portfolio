@@ -449,3 +449,39 @@ html {
     scroll-behavior: smooth;
   }
 }
+
+/* Section scroller (src/components/SectionScroller.tsx). Labels sit beside the ticks
+   from 1440px, where the right gutter fits them; below that they appear on hover/focus
+   over an eased scrim so they stay readable on top of content. */
+.section-rail .rail-label {
+  opacity: 0;
+  translate: 4px 0;
+  pointer-events: none;
+  transition: opacity 200ms ease-out, translate 200ms ease-out, color 300ms ease-out;
+}
+.section-rail[data-expanded="true"] .rail-label {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.rail-scrim {
+  position: absolute;
+  inset: -3rem -1.25rem -3rem -10rem;
+  background: radial-gradient(farthest-side at 100% 50%, color-mix(in oklab, var(--bg) 100%, transparent) 30.0%, color-mix(in oklab, var(--bg) 73.8%, transparent) 43.3%, color-mix(in oklab, var(--bg) 54.1%, transparent) 53.8%, color-mix(in oklab, var(--bg) 38.2%, transparent) 62.9%, color-mix(in oklab, var(--bg) 27.8%, transparent) 69.5%, color-mix(in oklab, var(--bg) 19.4%, transparent) 75.5%, color-mix(in oklab, var(--bg) 12.6%, transparent) 81.1%, color-mix(in oklab, var(--bg) 7.5%, transparent) 86.1%, color-mix(in oklab, var(--bg) 4.2%, transparent) 90.3%, color-mix(in oklab, var(--bg) 2.1%, transparent) 93.7%, color-mix(in oklab, var(--bg) 0.8%, transparent) 96.6%, color-mix(in oklab, var(--bg) 0.2%, transparent) 98.7%, color-mix(in oklab, var(--bg) 0%, transparent) 100.0%);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+  pointer-events: none;
+}
+.section-rail[data-expanded="true"] .rail-scrim {
+  opacity: 1;
+}
+@media (width >= 90rem) {
+  .section-rail .rail-label {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+  .rail-scrim {
+    display: none;
+  }
+}

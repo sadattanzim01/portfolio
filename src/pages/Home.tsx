@@ -6,11 +6,13 @@ import { Container } from '../components/Container';
 import { ExternalLink } from '../components/ExternalLink';
 import { ArrowRightIcon, ResumeIcon } from '../components/icons';
 import { ProjectCard } from '../components/ProjectCard';
+import { SectionScroller } from '../components/SectionScroller';
 import { Reveal, RevealGroup, RevealItem } from '../components/Reveal';
 import { ICON, SectionHeading, TextLink } from '../components/ui';
 import { experience, featuredProjects, projects } from '../lib/content';
 import { formatRange } from '../lib/format';
 import { ease, fadeUp, stagger } from '../lib/motion';
+import { HOME_SECTIONS } from '../lib/nav';
 import { useSection } from '../lib/sections';
 
 export default function Home() {
@@ -24,7 +26,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section ref={introRef} className="relative overflow-hidden">
+      <section ref={introRef} id="about" tabIndex={-1} className="relative overflow-hidden outline-none">
         <div className="bg-glow pointer-events-none absolute -top-56 left-1/2 h-[640px] w-[1100px] -translate-x-1/2" aria-hidden="true" />
         <Container className="relative grid gap-14 pb-24 pt-16 sm:pb-32 sm:pt-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <motion.div initial="hidden" animate="show" variants={stagger(0.05)}>
@@ -80,7 +82,7 @@ export default function Home() {
 
       {/* Selected work: inverted band (Paper in dark mode, Forest in light mode) */}
       {lead && (
-        <section ref={workRef} className="theme-invert bg-bg py-24 text-fg sm:py-32" aria-labelledby="work-heading">
+        <section ref={workRef} id="projects" tabIndex={-1} className="outline-none theme-invert bg-bg py-24 text-fg sm:py-32" aria-labelledby="work-heading">
           <Container>
             <Reveal>
               <SectionHeading
@@ -107,7 +109,7 @@ export default function Home() {
       )}
 
       {/* Experience snapshot */}
-      <section ref={experienceRef} className="py-24 sm:py-32" aria-labelledby="experience-heading">
+      <section ref={experienceRef} id="experience" tabIndex={-1} className="outline-none py-24 sm:py-32" aria-labelledby="experience-heading">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <Reveal className="space-y-6">
             <SectionHeading id="experience-heading" title="Machine learning, embedded systems, and the web" />
@@ -133,7 +135,7 @@ export default function Home() {
       </section>
 
       {/* Contact CTA */}
-      <section ref={contactRef} className="pb-24 sm:pb-32" aria-labelledby="cta-heading">
+      <section ref={contactRef} id="contact" tabIndex={-1} className="outline-none pb-24 sm:pb-32" aria-labelledby="cta-heading">
         <Container>
           <Reveal className="theme-invert rounded-card bg-bg px-6 py-14 text-fg sm:px-14 sm:py-20">
             <div className="flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
@@ -151,6 +153,8 @@ export default function Home() {
           </Reveal>
         </Container>
       </section>
+
+      <SectionScroller sections={HOME_SECTIONS} />
     </>
   );
 }
